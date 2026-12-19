@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zika • Grade 10 Math Platform</title>
+  <meta name="description" content="Zika — Grade 10 Baccalaureate Math Study Platform with 18 chapters, interactive walkthroughs, 234 MCQ & Written questions, and unit exams." />
+  <meta property="og:title" content="Zika • Grade 10 Math Platform" />
+  <meta property="og:site_name" content="Zika" />
+  <meta property="og:image" content="zika-preview.jpg" />
+  <meta name="twitter:image" content="zika-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:description" content="Study Geometry, Trigonometry & Algebra step by step with sequential practice and comprehensive exams on Zika." />
+  <meta name="twitter:title" content="Zika • Grade 10 Math Platform" />
+  <meta name="twitter:description" content="Interactive Grade 10 Math study platform — 18 chapters, 4 exams & complete formula sheet." />
+  <meta name="application-name" content="Zika" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f7f8fa;
+      color: #111827;
+      margin: 0;
+    }
+
+    .math-expr {
+      font-family: 'Inter', 'Cambria Math', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeUp 0.25s ease-out; }
+
+    @keyframes unlockPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .animate-unlock { animation: unlockPulse 0.8s ease-out; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .lesson-player-stage {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+    }
+    .scene-fade {
+      animation: fadeUp 0.3s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-gray-200 text-gray-800 hover:bg-gray-100 flex items-center justify-center shrink-0" aria-label="Open menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button id="homeLogoBtn" type="button" class="flex items-center gap-2 text-left min-w-0 group">
+          <div class="w-8 h-8 rounded-lg bg-gray-900 text-white flex items-center justify-center font-extrabold text-sm shrink-0 group-hover:bg-blue-600 transition">Z</div>
+          <div class="leading-tight truncate">
+            <div class="font-extrabold text-sm text-gray-900 truncate">Zika</div>
+            <div class="text-[11px] text-gray-500 hidden sm:block">3 Units • 18 Chapters • 4 Exams</div>
+          </div>
+        </button>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="navDashboardBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Units</span>
+        </button>
+        <button id="navFinalExamBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg>
+          <span>Exam</span>
+        </button>
+        <button id="navFormulasBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Formulas</span>
+        </button>
+        <button id="soundToggleBtn" type="button" class="p-1.5 rounded-lg text-gray-600 hover:bg-gray-100 border border-gray-200 transition flex items-center justify-center shrink-0" title="Toggle sound" aria-label="Toggle sound">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button id="openResetModalBtn" type="button" class="p-1.5 rounded-lg text-gray-500 hover:text-rose-600 hover:bg-rose-50 border border-gray-200 transition flex items-center justify-center shrink-0" title="Reset progress" aria-label="Reset progress">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-gray-900/30 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-14 left-0 z-40 h-screen lg:h-[calc(100vh-3.5rem)] w-72 max-w-[85vw] bg-white border-r border-gray-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-3.5 border-b border-gray-100 flex items-center justify-between lg:hidden">
+        <span class="font-bold text-sm text-gray-900">Course Outline</span>
+        <button id="closeSidebarBtn" type="button" class="p-1 rounded-lg hover:bg-gray-100">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Mini Progress -->
+      <div class="p-4 border-b border-gray-100">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-gray-500 mb-1.5">
+          <span>Overall Mastery</span>
+          <span id="sidebarPct" class="text-gray-900 font-bold">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <div id="sidebarProgressBar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-gray-400 mt-1.5">
+          <span id="sidebarSolvedCount">0 / 234 solved</span>
+          <span id="sidebarChaptersCount">0 / 18 ch</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-gray-100">
+          <span id="saveStatusBadge" class="text-[10px] font-semibold text-emerald-600">Saved ✓</span>
+          <button id="openBackupModalBtn" type="button" class="text-[10px] font-bold text-blue-600 hover:underline">Backup / Restore</button>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="p-3 border-b border-gray-100">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="sidebarSearch" type="text" placeholder="Search lessons or exams..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:bg-white transition" />
+        </div>
+      </div>
+
+      <div id="sidebarList" class="flex-1 overflow-y-auto p-2.5 space-y-4"></div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <!-- Dashboard -->
+      <section id="viewDashboard" class="space-y-7 animate-fade">
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold mb-3">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              MCQ + Written · Sequential Lock
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">Grade 10 Math, made simple.</h1>
+            <p class="text-sm text-gray-500 mt-2 leading-relaxed">
+              Organized into <strong>3 Units</strong> (Geometry, Trigonometry & Algebra) with <strong>10 questions per chapter</strong> (MCQ & Written), a <strong>comprehensive exam after every unit</strong>, and a <strong>Final Exam</strong> covering everything.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 mt-5">
+              <button id="continueBtn" type="button" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="continueBtnText">Start Unit 1 · Chapter 1</span>
+              </button>
+              <button id="heroFinalBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-gray-200 hover:border-gray-300 text-gray-700 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg>
+                <span>Final Exam</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 md:grid-cols-1 gap-3 shrink-0 md:w-44">
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <div class="text-[11px] text-gray-500 font-medium">Solved</div>
+              <div id="statSolved" class="text-lg font-extrabold text-gray-900 mt-0.5">0 / 234</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <div class="text-[11px] text-gray-500 font-medium">Chapters Done</div>
+              <div id="statChapters" class="text-lg font-extrabold text-gray-900 mt-0.5">0 / 18</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <div class="text-[11px] text-gray-500 font-medium">Exams Done</div>
+              <div id="statExams" class="text-lg font-extrabold text-blue-600 mt-0.5">0 / 4</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="dashboardUnitsContainer" class="space-y-8"></div>
+      </section>
+
+      <!-- Chapter View -->
+      <section id="viewChapter" class="hidden space-y-6 animate-fade"></section>
+
+      <!-- Exam View (Unit Exam or Final Exam) -->
+      <section id="viewExam" class="hidden space-y-6 animate-fade"></section>
+
+      <!-- Formula Sheet -->
+      <section id="viewFormulas" class="hidden space-y-6 animate-fade"></section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl shadow-lg text-xs font-semibold text-white bg-gray-900 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-200 translate-y-2">
+    <span id="toastIcon" class="text-sm leading-none">✓</span>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <!-- Backup / Restore Progress Modal -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-gray-900">Save & Restore Progress</h3>
+        <button id="closeBackupModalBtn" type="button" class="p-1 rounded-lg hover:bg-gray-100 text-gray-500">✕</button>
+      </div>
+      <p class="text-xs text-gray-500 leading-relaxed">
+        Your answers save automatically. If you open Zika in another browser or link, copy this code and paste it there to keep all your solved lessons.
+      </p>
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold text-gray-600">Your Progress Code</label>
+        <textarea id="backupCodeText" rows="3" readonly class="w-full p-2.5 rounded-lg border border-gray-200 bg-gray-50 text-[11px] font-mono text-gray-700 break-all"></textarea>
+        <button id="copyBackupCodeBtn" type="button" class="w-full py-2 rounded-lg bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold transition">Copy Save Code</button>
+      </div>
+      <div class="pt-3 border-t border-gray-100 space-y-1.5">
+        <label class="text-[11px] font-bold text-gray-600">Restore from Code</label>
+        <textarea id="restoreCodeInput" rows="2" placeholder="Paste your saved code here..." class="w-full p-2.5 rounded-lg border border-gray-200 bg-white text-[11px] font-mono text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/30"></textarea>
+        <button id="applyRestoreCodeBtn" type="button" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Restore Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl animate-fade">
+      <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-gray-900 mb-1.5">Reset Progress?</h3>
+      <p id="resetModalText" class="text-xs text-gray-500 leading-relaxed mb-5">This will clear your solved answers so you can practice again.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-lg border border-gray-200 text-gray-700 font-semibold text-xs hover:bg-gray-50">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-lg bg-rose-600 text-white font-semibold text-xs hover:bg-rose-700">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"chapters": [{"id": "ch1", "unit": "geometry", "num": 1, "title": "Similarity of Polygons", "formulas": [{"label": "Two Conditions", "eq": "Equal corresponding angles AND proportional sides"}, {"label": "Scale Factor k", "eq": "k = Side₁ / Side₂ = Perimeter₁ / Perimeter₂"}, {"label": "Type of Similarity", "eq": "k > 1 Enlargement | 0 < k < 1 Reduction | k = 1 Congruent"}], "ideas": [{"title": "Idea 1: Scale Factor & Perimeters", "explain": "Think of similar polygons as exact zoom-in or zoom-out copies. All matching angles stay equal, and every side is multiplied by the same scale factor k. The ratio of their perimeters equals k too!", "example": {"q": "Polygon ABCD ~ Polygon XYZL. If AB = 6 cm, XY = 9 cm, find k and state whether it is an enlargement or reduction.", "steps": ["Match the first letters: AB corresponds to XY.", "Divide first by second: k = AB / XY = 6 / 9 = 2/3.", "Since 0 < 2/3 < 1, it is a reduction."]}, "questions": [{"type": "mcq", "q": "If the scale factor of similarity k = 1, the two polygons are:", "options": ["Congruent", "Enlarged", "Reduced", "Not similar"], "correct": 0, "hint": "k = 1 means every side equals its matching side.", "explain": "Equal sides and equal angles mean congruent polygons."}, {"type": "mcq", "q": "If polygon ABCD ~ polygon XYZL with AB = 4 cm and XY = 10 cm, what is the scale factor of ABCD to XYZL?", "options": ["5/2", "2/5", "4/25", "2/3"], "correct": 1, "hint": "Put the side of the first polygon on top: AB / XY.", "explain": "k = 4 / 10 = 2/5."}, {"type": "mcq", "q": "When k = 1.5, the similarity represents:", "options": ["A reduction", "An enlargement", "Congruence", "No similarity"], "correct": 1, "hint": "Compare 1.5 to 1.", "explain": "Since k > 1, it is an enlargement."}, {"type": "mcq", "q": "The ratio of perimeters of two similar polygons is 3 : 5. If the smaller perimeter is 18 cm, the larger is:", "options": ["24 cm", "27 cm", "30 cm", "36 cm"], "correct": 2, "hint": "Set 3 / 5 = 18 / P and cross-multiply.", "explain": "P = (5 × 18) / 3 = 30 cm."}, {"type": "written", "q": "Written: Two similar rectangles have scale factor k = 3/2. If the smaller perimeter is 20 cm, find the larger perimeter (number only).", "accept": ["30", "30cm"], "placeholder": "e.g. 30", "hint": "Perimeter ratio equals k: P_large / 20 = 3 / 2.", "steps": ["P_large / 20 = 3 / 2", "P_large = (3 × 20) / 2 = 30 cm"], "displayAns": "30 cm"}]}, {"title": "Idea 2: Finding Missing Angles & Sides", "explain": "Always match vertices in the exact order they are written. In ABCD ~ EFGH, vertex A matches E, B matches F, side AB matches EF, and side BC matches FG.", "example": {"q": "If ABCD ~ EFGH, m(∠A) = 70°, AB = 4, EF = 10, BC = 6, find m(∠E) and FG.", "steps": ["∠E matches ∠A, so m(∠E) = 70°.", "Set up the side ratio: AB / EF = BC / FG ⇒ 4 / 10 = 6 / FG.", "Cross-multiply: FG = (10 × 6) / 4 = 15."]}, "questions": [{"type": "mcq", "q": "If ABCD ~ XYZL and m(∠B) = 85°, then m(∠Y) =", "options": ["45°", "85°", "95°", "105°"], "correct": 1, "hint": "∠Y is the 2nd letter, matching ∠B.", "explain": "Corresponding angles are always equal: 85°."}, {"type": "mcq", "q": "Rectangle A (6 × 10) is similar to Rectangle B with width 9. What is the length of B?", "options": ["12", "13", "15", "18"], "correct": 2, "hint": "Set 6 / 9 = 10 / L.", "explain": "L = (9 × 10) / 6 = 15."}, {"type": "mcq", "q": "All regular polygons with the same number of sides (like all squares or all equilateral triangles) are:", "options": ["Always congruent", "Always similar", "Never similar", "Only equal in area"], "correct": 1, "hint": "Their angles are always equal and sides always proportional.", "explain": "They are always similar."}, {"type": "written", "q": "Written: If △ABC ~ △XYZ with AB = 5, XY = 15, and BC = 4, find YZ.", "accept": ["12", "12cm"], "placeholder": "e.g. 12", "hint": "Use AB / XY = BC / YZ.", "steps": ["5 / 15 = 4 / YZ", "1 / 3 = 4 / YZ", "YZ = 12"], "displayAns": "12"}, {"type": "written", "q": "Written: If ABCD ~ MNOP with m(∠A) = 80°, m(∠B) = 110°, m(∠C) = 95°, find m(∠P) in degrees (number only).", "accept": ["75", "75°"], "placeholder": "e.g. 75", "hint": "Sum of angles in any quadrilateral is 360°. First find m(∠D).", "steps": ["m(∠D) = 360° - (80° + 110° + 95°) = 75°", "Since ∠P matches ∠D, m(∠P) = 75°"], "displayAns": "75°"}]}]}, {"id": "ch2", "unit": "geometry", "num": 2, "title": "Similarity of Triangles", "formulas": [{"label": "AA Postulate", "eq": "Two pairs of equal angles ⇒ Similar"}, {"label": "SSS / SAS", "eq": "3 proportional sides  OR  2 prop. sides + included ∠"}, {"label": "Euclid (Right △)", "eq": "AD² = BD·DC ,  AB² = BD·BC ,  AC² = CD·BC"}], "ideas": [{"title": "Idea 1: AA, SSS, SAS & Parallel Line Corollary", "explain": "To prove two triangles are similar, AA is the fastest shortcut: just find two pairs of equal angles! Whenever a line inside a triangle is parallel to one side (DE // BC), it creates a smaller similar triangle (△ADE ~ △ABC).", "example": {"q": "In △ABC, DE // BC (D on AB, E on AC). If AD = 4, DB = 2, DE = 6, find BC.", "steps": ["Because DE // BC, △ADE ~ △ABC.", "Find the full side AB = AD + DB = 4 + 2 = 6.", "Set ratio: AD / AB = DE / BC ⇒ 4 / 6 = 6 / BC ⇒ BC = 9."]}, "questions": [{"type": "mcq", "q": "Which criterion proves similarity using only two pairs of equal angles?", "options": ["SAS", "SSS", "AA", "RHS"], "correct": 2, "hint": "A stands for Angle.", "explain": "AA (Angle-Angle) postulate."}, {"type": "mcq", "q": "In △ABC, DE // BC with AD = 3, AB = 9, and DE = 5. Find BC.", "options": ["10", "12", "15", "18"], "correct": 2, "hint": "AD / AB = DE / BC ⇒ 3 / 9 = 5 / BC.", "explain": "1/3 = 5 / BC ⇒ BC = 15."}, {"type": "mcq", "q": "Two triangles have sides (3, 4, 5) and (6, 8, 10). They are similar by:", "options": ["AA", "SSS", "SAS", "Not similar"], "correct": 1, "hint": "Check the ratio of all 3 pairs of sides.", "explain": "3/6 = 4/8 = 5/10 = 1/2 ⇒ SSS."}, {"type": "mcq", "q": "If two right triangles have one equal acute angle, they are:", "options": ["Always congruent", "Always similar by AA", "Never similar", "Equal in area"], "correct": 1, "hint": "They already share a 90° angle.", "explain": "90° + one equal acute angle gives AA similarity."}, {"type": "written", "q": "Written: In △ABC, DE // BC with AD = 6, DB = 6, and BC = 14. Find DE.", "accept": ["7", "7cm"], "placeholder": "e.g. 7", "hint": "Notice AB = 6 + 6 = 12, so AD / AB = 1/2.", "steps": ["AD / AB = DE / BC", "6 / 12 = DE / 14", "DE = 7"], "displayAns": "7"}]}, {"title": "Idea 2: Right Triangle Altitude (Euclid) Similarity", "explain": "In a right triangle ABC (right at A), drawing the altitude AD ⊥ BC splits it into two similar right triangles. That gives three super useful formulas: AD² = BD·DC, AB² = BD·BC, and AC² = CD·BC.", "example": {"q": "In right △ABC (∠A = 90°), AD ⊥ BC with BD = 4 and DC = 9. Find AD.", "steps": ["Apply AD² = BD · DC = 4 × 9 = 36.", "Take the square root: AD = √36 = 6."]}, "questions": [{"type": "mcq", "q": "In right △ABC (∠A = 90°), AD ⊥ BC with BD = 3 and DC = 12. Find AD.", "options": ["5", "6", "7.5", "9"], "correct": 1, "hint": "Use AD² = BD × DC.", "explain": "AD² = 3 × 12 = 36 ⇒ AD = 6."}, {"type": "mcq", "q": "In right △ABC (∠A = 90°), AD ⊥ BC with BD = 4 and BC = 16. Find AB.", "options": ["6", "8", "10", "12"], "correct": 1, "hint": "Use AB² = BD × BC.", "explain": "AB² = 4 × 16 = 64 ⇒ AB = 8."}, {"type": "mcq", "q": "In right △ABC (∠A = 90°), AD ⊥ BC with CD = 9 and BC = 25. Find AC.", "options": ["12", "15", "16", "20"], "correct": 1, "hint": "Use AC² = CD × BC.", "explain": "AC² = 9 × 25 = 225 ⇒ AC = 15."}, {"type": "written", "q": "Written: In right △ABC (∠A = 90°), AD ⊥ BC. If BD = 2 and DC = 8, find AD.", "accept": ["4", "4cm"], "placeholder": "e.g. 4", "hint": "AD² = BD × DC.", "steps": ["AD² = 2 × 8 = 16", "AD = √16 = 4"], "displayAns": "4"}, {"type": "written", "q": "Written: In right △ABC (∠A = 90°), AD ⊥ BC. If AB = 6 and BD = 4, find BC.", "accept": ["9", "9cm"], "placeholder": "e.g. 9", "hint": "Use AB² = BD × BC.", "steps": ["6² = 4 × BC", "36 = 4 × BC ⇒ BC = 9"], "displayAns": "9"}]}]}, {"id": "ch3", "unit": "geometry", "num": 3, "title": "Ratio Between Areas of Similar Polygons", "formulas": [{"label": "Area Ratio", "eq": "Area₁ / Area₂ = (Side₁ / Side₂)² = k²"}, {"label": "Perimeter → Area", "eq": "Area₁ / Area₂ = (P₁ / P₂)²"}, {"label": "Area → Side", "eq": "Side₁ / Side₂ = √(Area₁ / Area₂)"}], "ideas": [{"title": "Idea 1: Area Ratio from Sides or Perimeters", "explain": "Sides are 1D, but area is 2D — so when you compare areas of similar shapes, you ALWAYS square the scale factor (k²). If sides double, the area becomes 4 times bigger!", "example": {"q": "The ratio of corresponding sides of two similar triangles is 2 : 5. Find the ratio of their areas.", "steps": ["Square the side ratio: (2 / 5)² = 4 / 25.", "So Area₁ : Area₂ = 4 : 25."]}, "questions": [{"type": "mcq", "q": "If the perimeter ratio of two similar polygons is 3 : 4, the ratio of their areas is:", "options": ["3 : 4", "6 : 8", "9 : 16", "27 : 64"], "correct": 2, "hint": "Square both numbers: 3² : 4².", "explain": "9 : 16."}, {"type": "mcq", "q": "Two similar triangles have scale factor k = 2. If the smaller area is 15 cm², the larger area is:", "options": ["30 cm²", "45 cm²", "60 cm²", "90 cm²"], "correct": 2, "hint": "Multiply by k² = 2² = 4.", "explain": "15 × 4 = 60 cm²."}, {"type": "mcq", "q": "If the ratio of two corresponding sides is 1 : 3, then Area₁ / Area₂ =", "options": ["1/3", "1/6", "1/9", "1/27"], "correct": 2, "hint": "Square 1/3.", "explain": "(1/3)² = 1/9."}, {"type": "mcq", "q": "If two similar triangles share the same vertex and their bases lie on the same line, their area ratio equals:", "options": ["Base₁ / Base₂", "(Base₁ / Base₂)²", "√(Base₁/Base₂)", "1"], "correct": 0, "hint": "They share the exact same height h!", "explain": "Area = ½bh, so with equal height h, ratio = Base₁ / Base₂."}, {"type": "written", "q": "Written: Two similar polygons have side ratio 2 : 3. If the smaller area is 20 cm², find the larger area (number only).", "accept": ["45", "45cm2"], "placeholder": "e.g. 45", "hint": "Area ratio = (2/3)² = 4/9.", "steps": ["4 / 9 = 20 / A", "A = (9 × 20) / 4 = 45 cm²"], "displayAns": "45 cm²"}]}, {"title": "Idea 2: Finding Side Ratio from Areas", "explain": "Going backwards from areas to sides or perimeters? Simply take the square root of the area ratio: Side₁ / Side₂ = √(Area₁ / Area₂).", "example": {"q": "The areas of two similar polygons are 16 cm² and 49 cm². Find the ratio of their perimeters.", "steps": ["Take the square root: √(16 / 49) = 4 / 7.", "So P₁ : P₂ = 4 : 7."]}, "questions": [{"type": "mcq", "q": "The areas of two similar triangles are 36 cm² and 81 cm². Find the ratio of corresponding sides.", "options": ["4 : 9", "2 : 3", "3 : 2", "6 : 8"], "correct": 1, "hint": "Take √(36/81) and simplify.", "explain": "6 / 9 = 2 / 3."}, {"type": "mcq", "q": "If Area(△ABC) = 4 × Area(△XYZ) and △ABC ~ △XYZ, then AB / XY =", "options": ["1", "2", "4", "16"], "correct": 1, "hint": "AB / XY = √4.", "explain": "√4 = 2."}, {"type": "mcq", "q": "If the area ratio is 25 : 64, the perimeter ratio is:", "options": ["5 : 8", "8 : 5", "25 : 64", "5 : 64"], "correct": 0, "hint": "Take square roots of 25 and 64.", "explain": "5 : 8."}, {"type": "written", "q": "Written: Two similar polygons have areas 9 cm² and 25 cm². If a side of the smaller is 6 cm, find the matching side of the larger.", "accept": ["10", "10cm"], "placeholder": "e.g. 10", "hint": "Side ratio = √(9/25) = 3/5.", "steps": ["3 / 5 = 6 / x", "x = (5 × 6) / 3 = 10 cm"], "displayAns": "10 cm"}, {"type": "written", "q": "Written: In △ABC, DE // BC with AD = 2 and DB = 2. If Area(△ADE) = 10 cm², find Area(△ABC) (number only).", "accept": ["40", "40cm2"], "placeholder": "e.g. 40", "hint": "AB = 4, so side ratio AD/AB = 2/4 = 1/2. Square it!", "steps": ["Area(△ADE) / Area(△ABC) = (1/2)² = 1/4", "Area(△ABC) = 4 × 10 = 40 cm²"], "displayAns": "40 cm²"}]}]}, {"id": "ch4", "unit": "geometry", "num": 4, "title": "Circle Similarity & Power of a Point", "diagram": "circleChords", "formulas": [{"label": "Intersecting Chords", "eq": "AE · EB = CE · ED"}, {"label": "Tangent-Secant", "eq": "AT² = AB · AC   (Secant AC = AB + BC)"}, {"label": "Power of a Point", "eq": "P_M(A) = AM² - r²"}], "ideas": [{"title": "Idea 1: Chords, Secants & Tangents", "explain": "When two chords cross inside a circle, multiply the two parts of each chord and set them equal. From an outside point A, the tangent squared equals (outer part) × (WHOLE secant).", "example": {"q": "AT is a tangent and ABC is a secant from outside point A. If AB = 4 and BC = 5, find AT.", "steps": ["Find the WHOLE secant: AC = AB + BC = 4 + 5 = 9.", "Apply AT² = AB · AC = 4 × 9 = 36.", "AT = √36 = 6."]}, "questions": [{"type": "mcq", "q": "Chords AB, CD intersect inside at E. If AE = 3, EB = 8, CE = 4, find ED.", "options": ["4", "5", "6", "7"], "correct": 2, "hint": "3 × 8 = 4 × ED.", "explain": "24 = 4·ED ⇒ ED = 6."}, {"type": "mcq", "q": "AT is a tangent and ABC is a secant from A. If AB = 4 and BC = 5, find AT.", "options": ["4", "5", "6", "9"], "correct": 2, "hint": "Whole secant AC = 4 + 5 = 9.", "explain": "AT² = 4 × 9 = 36 ⇒ AT = 6."}, {"type": "mcq", "q": "Two secants ABC and ADE meet outside a circle at A. If AB = 3, AC = 12, AD = 4, find AE.", "options": ["6", "8", "9", "10"], "correct": 2, "hint": "Use AB × AC = AD × AE.", "explain": "3 × 12 = 4 × AE ⇒ AE = 9."}, {"type": "mcq", "q": "If tangent AT = 8 and outer part AB = 4 of secant ABC, find the whole secant AC.", "options": ["12", "14", "16", "20"], "correct": 2, "hint": "8² = 4 × AC.", "explain": "64 = 4·AC ⇒ AC = 16."}, {"type": "written", "q": "Written: Chords AB, CD intersect inside at E. If AE = 6, EB = 4, and CE = 8, find ED.", "accept": ["3", "3cm"], "placeholder": "e.g. 3", "hint": "AE × EB = CE × ED.", "steps": ["6 × 4 = 8 × ED", "24 = 8·ED ⇒ ED = 3"], "displayAns": "3"}]}, {"title": "Idea 2: Power of a Point Relative to a Circle", "explain": "P_M(A) = AM² - r² instantly tells you where point A is: positive (+) means outside, zero (0) means right on the circle, and negative (-) means inside the circle.", "example": {"q": "Circle M has radius r = 5 cm and AM = 7 cm. Find P_M(A).", "steps": ["P_M(A) = AM² - r² = 7² - 5² = 49 - 25 = 24.", "Since 24 > 0, point A lies outside the circle."]}, "questions": [{"type": "mcq", "q": "If P_M(A) = -16, where does point A lie relative to circle M?", "options": ["Outside the circle", "On the circle", "Inside the circle", "At infinity"], "correct": 2, "hint": "Negative power means AM < r.", "explain": "Since P_M(A) < 0, A is inside the circle."}, {"type": "mcq", "q": "If P_M(A) = 0, point A lies:", "options": ["Inside the circle", "On the circle", "Outside the circle", "At the center"], "correct": 1, "hint": "Zero means AM = r.", "explain": "A lies on the circle."}, {"type": "mcq", "q": "A circle has radius r = 6 cm and AM = 10 cm. Find P_M(A).", "options": ["4", "16", "64", "136"], "correct": 2, "hint": "Compute 10² - 6².", "explain": "100 - 36 = 64."}, {"type": "written", "q": "Written: If P_M(A) = 36, find the length of the tangent drawn from A to circle M.", "accept": ["6", "6cm"], "placeholder": "e.g. 6", "hint": "For an outside point, P_M(A) = (tangent)².", "steps": ["AT² = 36", "AT = √36 = 6"], "displayAns": "6"}, {"type": "written", "q": "Written: Circle M has radius r = 5 cm and AM = 3 cm. Find P_M(A).", "accept": ["-16"], "placeholder": "e.g. -16", "hint": "P_M(A) = AM² - r² = 3² - 5².", "steps": ["P_M(A) = 9 - 25 = -16"], "displayAns": "-16"}]}]}, {"id": "ch5", "unit": "geometry", "num": 5, "title": "Parallel Lines & Proportional Parts", "diagram": "thales", "formulas": [{"label": "Thales' Theorem", "eq": "AB / BC = DE / EF"}, {"label": "Triangle Parallel", "eq": "AD / DB = AE / EC"}, {"label": "Whole-Side Form", "eq": "AD / AB = AE / AC = DE / BC"}], "ideas": [{"title": "Idea 1: Thales' Theorem (Parallel Lines)", "explain": "When parallel lines slice across two transversals, they cut both lines in the exact same proportion. Left ratio = Right ratio!", "example": {"q": "Three parallel lines cut two transversals with AB = 4, BC = 6, DE = 8. Find EF.", "steps": ["Set proportion: AB / BC = DE / EF ⇒ 4 / 6 = 8 / EF.", "EF = (6 × 8) / 4 = 12."]}, "questions": [{"type": "mcq", "q": "Parallel lines cut two transversals with AB = 3, BC = 5, DE = 6. Find EF.", "options": ["8", "9", "10", "12"], "correct": 2, "hint": "Set 3 / 5 = 6 / EF.", "explain": "EF = (5 × 6) / 3 = 10."}, {"type": "mcq", "q": "If AB = BC = 6 and DE = 7.5 on two transversals cut by parallel lines, find EF.", "options": ["6", "7.5", "12", "15"], "correct": 1, "hint": "Equal segments on one side give equal segments on the other.", "explain": "EF = DE = 7.5."}, {"type": "mcq", "q": "If AB = 2, BC = 8, and DF (whole) = 15, find DE.", "options": ["2", "3", "4", "5"], "correct": 1, "hint": "AB / AC = 2 / 10 = 1/5.", "explain": "DE = (1/5) × 15 = 3."}, {"type": "written", "q": "Written: Parallel lines cut transversals with AB = 5, BC = 10, and DE = 4. Find EF.", "accept": ["8", "8cm"], "placeholder": "e.g. 8", "hint": "5 / 10 = 4 / EF.", "steps": ["1/2 = 4 / EF", "EF = 8"], "displayAns": "8"}, {"type": "written", "q": "Written: If AB = 6, BC = 9, and EF = 12, find DE.", "accept": ["8", "8cm"], "placeholder": "e.g. 8", "hint": "6 / 9 = DE / 12.", "steps": ["DE = (6 × 12) / 9 = 8"], "displayAns": "8"}]}, {"title": "Idea 2: Parallel Line Inside a Triangle", "explain": "A line DE // BC inside △ABC splits the other two sides proportionally: AD / DB = AE / EC. The converse is true too: if the ratios match, the lines are parallel!", "example": {"q": "In △ABC, DE // BC with AD = 6, DB = 4, AE = 9. Find EC.", "steps": ["AD / DB = AE / EC ⇒ 6 / 4 = 9 / EC.", "EC = (4 × 9) / 6 = 6."]}, "questions": [{"type": "mcq", "q": "In △ABC, DE // BC with AD = 4, DB = 8, AE = 5. Find EC.", "options": ["8", "10", "12", "15"], "correct": 1, "hint": "4 / 8 = 5 / EC.", "explain": "1/2 = 5 / EC ⇒ EC = 10."}, {"type": "mcq", "q": "In △ABC, if AD = 3, DB = 6, AE = 4, EC = 8, is DE parallel to BC?", "options": ["Yes, ratios are equal", "No, ratios differ", "Cannot be told", "Only if right-angled"], "correct": 0, "hint": "Compare 3/6 and 4/8.", "explain": "Both equal 1/2, so DE // BC."}, {"type": "mcq", "q": "In △ABC, DE // BC with AD = 5, DB = 5, AE = 7. Find AC (whole side).", "options": ["7", "10", "12", "14"], "correct": 3, "hint": "First find EC = 7, then add AE + EC.", "explain": "AC = 7 + 7 = 14."}, {"type": "written", "q": "Written: In △ABC, DE // BC with AD = 3, DB = 9, and EC = 12. Find AE.", "accept": ["4", "4cm"], "placeholder": "e.g. 4", "hint": "AD / DB = AE / EC.", "steps": ["3 / 9 = AE / 12", "1/3 = AE / 12 ⇒ AE = 4"], "displayAns": "4"}, {"type": "written", "q": "Written: In △ABC, DE // BC with AD = 2, AB = 6, and AC = 15. Find AE.", "accept": ["5", "5cm"], "placeholder": "e.g. 5", "hint": "Use whole-side form AD / AB = AE / AC.", "steps": ["2 / 6 = AE / 15", "AE = (1/3) × 15 = 5"], "displayAns": "5"}]}]}, {"id": "ch6", "unit": "trig", "num": 6, "title": "Directed Angle", "formulas": [{"label": "Equivalent Angles", "eq": "θ ± 360°n   (n ∈ ℤ)"}, {"label": "Direction", "eq": "Counterclockwise (+)  |  Clockwise (-)"}, {"label": "Quadrants", "eq": "Q1:(0,90) Q2:(90,180) Q3:(180,270) Q4:(270,360)"}], "ideas": [{"title": "Idea 1: Positive, Negative & Equivalent Angles", "explain": "Spinning counterclockwise gives a positive angle; spinning clockwise gives a negative angle. Adding or subtracting a full circle (360°) lands on the exact same spot!", "example": {"q": "Find the smallest positive angle equivalent to -120°.", "steps": ["Add 360°: -120° + 360° = 240°.", "240° is positive and less than 360°, so we are done!"]}, "questions": [{"type": "mcq", "q": "The angle 60° in standard position is equivalent to:", "options": ["120°", "240°", "300°", "420°"], "correct": 3, "hint": "Add 360° to 60°.", "explain": "60° + 360° = 420°."}, {"type": "mcq", "q": "The smallest positive equivalent angle to -60° is:", "options": ["60°", "120°", "240°", "300°"], "correct": 3, "hint": "Compute -60° + 360°.", "explain": "300°."}, {"type": "mcq", "q": "A directed angle measured clockwise is:", "options": ["Positive", "Negative", "Zero", "Right"], "correct": 1, "hint": "Clockwise = negative.", "explain": "Negative."}, {"type": "mcq", "q": "The sum of the positive and negative measures of the same directed angle equals (in magnitude):", "options": ["90°", "180°", "270°", "360°"], "correct": 3, "hint": "|θ₁| + |θ₂| = one full rotation.", "explain": "360°."}, {"type": "written", "q": "Written: Find the smallest positive angle equivalent to -150° (number only).", "accept": ["210", "210°"], "placeholder": "e.g. 210", "hint": "Add 360° to -150°.", "steps": ["-150° + 360° = 210°"], "displayAns": "210°"}]}, {"title": "Idea 2: Determining the Quadrant", "explain": "To find which quadrant any angle lies in, add or subtract 360° until it sits between 0° and 360°, then check which range it belongs to.", "example": {"q": "Which quadrant does 850° lie in?", "steps": ["Subtract 720° (2 full turns): 850° - 720° = 130°.", "Since 90° < 130° < 180°, it lies in Q2."]}, "questions": [{"type": "mcq", "q": "Which quadrant does 215° lie in?", "options": ["Q1", "Q2", "Q3", "Q4"], "correct": 2, "hint": "215° is between 180° and 270°.", "explain": "Q3."}, {"type": "mcq", "q": "Which quadrant does -100° lie in?", "options": ["Q1", "Q2", "Q3", "Q4"], "correct": 2, "hint": "Add 360° first: -100° + 360° = 260°.", "explain": "260° is in Q3."}, {"type": "mcq", "q": "Which quadrant does 400° lie in?", "options": ["Q1", "Q2", "Q3", "Q4"], "correct": 0, "hint": "Subtract 360°: 400° - 360° = 40°.", "explain": "40° is in Q1."}, {"type": "written", "q": "Written: What angle between 0° and 360° is equivalent to 750°? (number only)", "accept": ["30", "30°"], "placeholder": "e.g. 30", "hint": "Subtract 2 × 360° = 720°.", "steps": ["750° - 720° = 30°"], "displayAns": "30°"}, {"type": "written", "q": "Written: Find the negative angle equivalent to 100° (number with minus sign).", "accept": ["-260", "-260°"], "placeholder": "e.g. -260", "hint": "Subtract 360° from 100°.", "steps": ["100° - 360° = -260°"], "displayAns": "-260°"}]}]}, {"id": "ch7", "unit": "trig", "num": 7, "title": "Systems of Measuring Angles", "formulas": [{"label": "Deg → Rad", "eq": "θ_rad = x° × (π / 180°)"}, {"label": "Rad → Deg", "eq": "x° = θ_rad × (180° / π)"}, {"label": "Arc Length", "eq": "l = θ_rad × r"}], "ideas": [{"title": "Idea 1: Converting Degrees and Radians", "explain": "Just remember one simple fact: π radians = 180°. To go from radians to degrees, replace π with 180°. To go from degrees to radians, multiply by π / 180°.", "example": {"q": "Convert 5π / 6 radians to degrees.", "steps": ["Replace π with 180°: (5 × 180°) / 6.", "Simplify: 5 × 30° = 150°."]}, "questions": [{"type": "mcq", "q": "The degree measure of 5π / 6 is:", "options": ["120°", "150°", "210°", "300°"], "correct": 1, "hint": "5 × 180 / 6.", "explain": "150°."}, {"type": "mcq", "q": "The sum of interior angles of a quadrilateral in radians is:", "options": ["π", "3π/2", "2π", "3π"], "correct": 2, "hint": "A quadrilateral's angles sum to 360°.", "explain": "360° = 2π."}, {"type": "mcq", "q": "The radian measure of 60° is:", "options": ["π/6", "π/4", "π/3", "π/2"], "correct": 2, "hint": "60 × (π / 180).", "explain": "π/3."}, {"type": "mcq", "q": "The degree measure of 3π / 4 is:", "options": ["45°", "90°", "135°", "150°"], "correct": 2, "hint": "3 × 180 / 4.", "explain": "135°."}, {"type": "written", "q": "Written: Convert 2π / 3 radians to degrees (number only).", "accept": ["120", "120°"], "placeholder": "e.g. 120", "hint": "Replace π with 180°.", "steps": ["(2 × 180°) / 3 = 120°"], "displayAns": "120°"}]}, {"title": "Idea 2: Arc Length Formula", "explain": "The arc length formula l = θ_rad × r ONLY works when the central angle θ is in radians. Always convert degrees to radians first if needed!", "example": {"q": "Find arc length l if r = 10 cm and θ = 1.2 rad.", "steps": ["θ is already in radians.", "l = 1.2 × 10 = 12 cm."]}, "questions": [{"type": "mcq", "q": "If r = 7 cm and θ = 2 rad, arc length l =", "options": ["3.5 cm", "9 cm", "14 cm", "28 cm"], "correct": 2, "hint": "Multiply θ × r.", "explain": "14 cm."}, {"type": "mcq", "q": "If l = 6π cm and r = 9 cm, θ in radians is:", "options": ["π/3", "2π/3", "3π/2", "2π"], "correct": 1, "hint": "θ = l / r.", "explain": "6π / 9 = 2π/3."}, {"type": "mcq", "q": "If l = 15 cm and θ = 1.5 rad, the radius r is:", "options": ["5 cm", "10 cm", "12 cm", "22.5 cm"], "correct": 1, "hint": "r = l / θ.", "explain": "15 / 1.5 = 10 cm."}, {"type": "written", "q": "Written: Find the arc length if r = 12 cm and θ = π / 3 rad (answer in terms of pi like 4pi).", "accept": ["4pi", "4π"], "placeholder": "e.g. 4pi", "hint": "l = θ_rad × r = (π/3) × 12.", "steps": ["l = (π / 3) × 12 = 4π cm"], "displayAns": "4π cm"}, {"type": "written", "q": "Written: In a circle of radius 8 cm, an arc has length 20 cm. Find θ in radians (decimal).", "accept": ["2.5"], "placeholder": "e.g. 2.5", "hint": "θ = l / r = 20 / 8.", "steps": ["θ = 20 / 8 = 2.5 rad"], "displayAns": "2.5 rad"}]}]}, {"id": "ch8", "unit": "trig", "num": 8, "title": "Trigonometric Functions", "diagram": "unitCircle", "formulas": [{"label": "Unit Circle", "eq": "x = cos θ ,  y = sin θ ,  x² + y² = 1"}, {"label": "Reciprocals", "eq": "csc = 1/sin ,  sec = 1/cos ,  cot = 1/tan"}, {"label": "ASTC Signs", "eq": "Q1: All | Q2: Sin | Q3: Tan | Q4: Cos"}], "ideas": [{"title": "Idea 1: Signs of Trig Functions (ASTC)", "explain": "Memorize 'All Students Take Calculus' (A-S-T-C) for Q1 to Q4: All positive in Q1, Sin/csc in Q2, Tan/cot in Q3, Cos/sec in Q4.", "example": {"q": "If sin θ > 0 and cos θ < 0, which quadrant does θ lie in?", "steps": ["sin > 0 in Q1 and Q2.", "cos < 0 in Q2 and Q3.", "Overlap = Q2."]}, "questions": [{"type": "mcq", "q": "If tan θ > 0 and sin θ < 0, θ lies in:", "options": ["Q1", "Q2", "Q3", "Q4"], "correct": 2, "hint": "tan > 0 in Q1, Q3; sin < 0 in Q3, Q4.", "explain": "Q3."}, {"type": "mcq", "q": "What is the sign of cos(150°)?", "options": ["Positive (+)", "Negative (-)", "Zero", "Undefined"], "correct": 1, "hint": "150° is in Q2.", "explain": "Negative (-)."}, {"type": "mcq", "q": "What is the sign of tan(220°)?", "options": ["Positive (+)", "Negative (-)", "Zero", "Undefined"], "correct": 0, "hint": "220° is in Q3.", "explain": "Positive (+)."}, {"type": "mcq", "q": "The reciprocal of cos θ is:", "options": ["sin θ", "sec θ", "csc θ", "cot θ"], "correct": 1, "hint": "c pairs with s.", "explain": "sec θ = 1 / cos θ."}, {"type": "written", "q": "Written: If sin θ < 0 and cos θ > 0, which quadrant does θ lie in? (write Q1, Q2, Q3, or Q4)", "accept": ["q4", "4", "fourth"], "placeholder": "e.g. Q4", "hint": "cos > 0 in Q1 & Q4, sin < 0 in Q3 & Q4.", "steps": ["Overlap is Q4"], "displayAns": "Q4"}]}, {"title": "Idea 2: Unit Circle & Special Angles", "explain": "Every point (x, y) on the unit circle has x = cos θ, y = sin θ, and obeys x² + y² = 1. Special acute angles: 30°, 45°, 60°.", "example": {"q": "If (x, 3/5) lies on the unit circle with x > 0, find cos θ.", "steps": ["x² + (3/5)² = 1 ⇒ x² = 1 - 9/25 = 16/25.", "Since x > 0, cos θ = x = 4/5."]}, "questions": [{"type": "mcq", "q": "If (x, 3/5) lies on the unit circle with x > 0, find cos θ.", "options": ["2/5", "3/5", "4/5", "-4/5"], "correct": 2, "hint": "Use x² + y² = 1.", "explain": "4/5."}, {"type": "mcq", "q": "If sin θ = 1/2 (acute), find sec θ (cos 30° = √3/2).", "options": ["2", "√3/2", "2/√3", "1/√3"], "correct": 2, "hint": "sec θ = 1 / cos θ.", "explain": "2/√3."}, {"type": "mcq", "q": "What is tan(45°)?", "options": ["0", "1/2", "1", "√3"], "correct": 2, "hint": "sin 45° = cos 45°.", "explain": "1."}, {"type": "written", "q": "Written: If sin θ = 1/2 and θ is positive acute, what is θ in degrees? (number only)", "accept": ["30", "30°"], "placeholder": "e.g. 30", "hint": "Recall the special angle whose sine is 0.5.", "steps": ["θ = 30°"], "displayAns": "30°"}, {"type": "written", "q": "Written: If cos θ = 0.6 and sin θ > 0, find sin θ (as a decimal).", "accept": ["0.8", ".8", "4/5"], "placeholder": "e.g. 0.8", "hint": "sin²θ = 1 - 0.6² = 0.64.", "steps": ["sin θ = √0.64 = 0.8"], "displayAns": "0.8"}]}]}, {"id": "ch9", "unit": "trig", "num": 9, "title": "Related Angles", "formulas": [{"label": "Same Function", "eq": "180° ± θ  ,  360° - θ  (keep sin/cos/tan)"}, {"label": "Co-Function", "eq": "90° ± θ  ,  270° ± θ  (sin ↔ cos, tan ↔ cot)"}, {"label": "Sign Rule", "eq": "Always take the sign of the ORIGINAL function"}], "ideas": [{"title": "Idea 1: Related to 180° and 360°", "explain": "180° and 360° are 'friendly' — they keep the exact same function name. Just pick the sign based on the quadrant of the original angle!", "example": {"q": "Find the exact value of sin(150°).", "steps": ["150° = 180° - 30° (Quadrant II).", "sin is positive in Q2 ⇒ +sin(30°) = 1/2."]}, "questions": [{"type": "mcq", "q": "Find the exact value of cos(120°).", "options": ["1/2", "-1/2", "√3/2", "-√3/2"], "correct": 1, "hint": "120° = 180° - 60° in Q2.", "explain": "-cos(60°) = -1/2."}, {"type": "mcq", "q": "Simplify: tan(360° - θ)", "options": ["tan θ", "-tan θ", "cot θ", "-cot θ"], "correct": 1, "hint": "Q4: tan is negative.", "explain": "-tan θ."}, {"type": "mcq", "q": "Find the exact value of sin(210°).", "options": ["1/2", "-1/2", "√3/2", "-√3/2"], "correct": 1, "hint": "210° = 180° + 30° in Q3.", "explain": "-sin(30°) = -1/2."}, {"type": "mcq", "q": "Simplify: cos(180° + θ)", "options": ["cos θ", "-cos θ", "sin θ", "-sin θ"], "correct": 1, "hint": "Q3: cos is negative.", "explain": "-cos θ."}, {"type": "written", "q": "Written: What is tan(135°)?", "accept": ["-1"], "placeholder": "e.g. -1", "hint": "135° = 180° - 45° in Q2 where tan is negative.", "steps": ["tan(135°) = -tan(45°) = -1"], "displayAns": "-1"}]}, {"title": "Idea 2: Related to 90° and 270°", "explain": "90° and 270° switch to the co-function (sin↔cos, tan↔cot, sec↔csc). Always check the sign of the ORIGINAL function before switching!", "example": {"q": "Simplify: cos(90° + θ)", "steps": ["90° + θ is in Q2, where original cos is negative.", "90° switches cos to sin ⇒ -sin θ."]}, "questions": [{"type": "mcq", "q": "Simplify: sin(90° - θ)", "options": ["sin θ", "-sin θ", "cos θ", "-cos θ"], "correct": 2, "hint": "Q1 is all positive, 90° switches sin → cos.", "explain": "cos θ."}, {"type": "mcq", "q": "If sin(x) = cos(2x) (both acute), find x.", "options": ["15°", "30°", "45°", "60°"], "correct": 1, "hint": "x + 2x = 90°.", "explain": "3x = 90° ⇒ x = 30°."}, {"type": "mcq", "q": "Simplify: sin(270° - θ)", "options": ["-cos θ", "cos θ", "-sin θ", "sin θ"], "correct": 0, "hint": "Q3: sin is negative, 270° switches sin → cos.", "explain": "-cos θ."}, {"type": "written", "q": "Written: If tan(x) = cot(x + 20°) for acute angles, find x (number only).", "accept": ["35", "35°"], "placeholder": "e.g. 35", "hint": "Sum of angles equals 90°.", "steps": ["x + (x + 20°) = 90°", "2x = 70° ⇒ x = 35°"], "displayAns": "35°"}, {"type": "written", "q": "Written: Simplify cos(90° - 30°) + sin(30°) as a decimal or whole number.", "accept": ["1"], "placeholder": "e.g. 1", "hint": "cos(90° - 30°) = sin(30°) = 0.5.", "steps": ["0.5 + 0.5 = 1"], "displayAns": "1"}]}]}, {"id": "ch10", "unit": "trig", "num": 10, "title": "General Solution of Trig Equations", "formulas": [{"label": "sin α = cos β", "eq": "α ± β = 90° + 360°n   (n ∈ ℤ)"}, {"label": "tan α = cot β", "eq": "α + β = 90° + 180°n   (n ∈ ℤ)"}, {"label": "sec α = csc β", "eq": "α ± β = 90° + 360°n   (n ∈ ℤ)"}], "ideas": [{"title": "Idea 1: Complementary Equations", "explain": "Whenever sin α = cos β (or sec α = csc β), both the sum α + β and difference α - β equal 90° + 360°n. For tan α = cot β, only the sum equals 90° + 180°n.", "example": {"q": "Find the positive acute angle θ if sin(2θ) = cos(θ).", "steps": ["2θ + θ = 90° + 360°n ⇒ 3θ = 90° + 360°n.", "θ = 30° + 120°n ⇒ for n = 0, θ = 30°."]}, "questions": [{"type": "mcq", "q": "If sin θ = cos θ and θ ∈ ]0°, 90°[, then θ =", "options": ["30°", "45°", "60°", "90°"], "correct": 1, "hint": "θ + θ = 90°.", "explain": "45°."}, {"type": "mcq", "q": "The general solution of tan(θ) = cot(2θ) is:", "options": ["30° + 60°n", "30° + 120°n", "45° + 90°n", "60° + 180°n"], "correct": 0, "hint": "3θ = 90° + 180°n.", "explain": "Divide by 3: 30° + 60°n."}, {"type": "mcq", "q": "If sec(2x) = csc(40°) for acute x, find x.", "options": ["15°", "20°", "25°", "30°"], "correct": 2, "hint": "2x + 40° = 90°.", "explain": "2x = 50° ⇒ x = 25°."}, {"type": "written", "q": "Written: If sin(3θ) = cos(θ) and θ is acute positive, find θ (number only).", "accept": ["22.5", "22.5°"], "placeholder": "e.g. 22.5", "hint": "3θ + θ = 90°.", "steps": ["4θ = 90° ⇒ θ = 22.5°"], "displayAns": "22.5°"}, {"type": "written", "q": "Written: If tan(θ + 10°) = cot(2θ - 10°) and all angles are acute, find θ (number only).", "accept": ["30", "30°"], "placeholder": "e.g. 30", "hint": "Sum of angles = 90°.", "steps": ["(θ+10) + (2θ-10) = 90°", "3θ = 90° ⇒ θ = 30°"], "displayAns": "30°"}]}, {"title": "Idea 2: Solving Basic Trig Equations in [0°, 360°]", "explain": "Isolate the trig function first, find the acute reference angle, then use ASTC to grab every quadrant where the sign matches.", "example": {"q": "Solve sin θ = 1/2 in [0°, 360°].", "steps": ["Reference angle = 30°.", "sin > 0 in Q1 (30°) and Q2 (180° - 30° = 150°)."]}, "questions": [{"type": "mcq", "q": "Solve 2 cos θ - 1 = 0 for θ ∈ [0°, 360°]:", "options": ["{60°, 120°}", "{60°, 300°}", "{30°, 330°}", "{120°, 240°}"], "correct": 1, "hint": "cos θ = 1/2 is positive in Q1 and Q4.", "explain": "{60°, 300°}."}, {"type": "mcq", "q": "If tan θ = -1 for θ ∈ [0°, 180°], find θ:", "options": ["45°", "120°", "135°", "150°"], "correct": 2, "hint": "tan < 0 in Q2: 180° - 45°.", "explain": "135°."}, {"type": "mcq", "q": "If sin θ = -1 for θ ∈ [0°, 360°], find θ:", "options": ["90°", "180°", "270°", "360°"], "correct": 2, "hint": "Check the unit circle bottom point (0, -1).", "explain": "270°."}, {"type": "written", "q": "Written: Find the smallest positive angle satisfying 2 sin θ - √3 = 0 (number only).", "accept": ["60", "60°"], "placeholder": "e.g. 60", "hint": "sin θ = √3 / 2.", "steps": ["Reference angle = 60°"], "displayAns": "60°"}, {"type": "written", "q": "Written: Find the angle in [0°, 180°] satisfying cos θ = -1/2 (number only).", "accept": ["120", "120°"], "placeholder": "e.g. 120", "hint": "cos < 0 in Q2, reference angle 60°.", "steps": ["180° - 60° = 120°"], "displayAns": "120°"}]}]}, {"id": "ch11", "unit": "trig", "num": 11, "title": "Graphing Trigonometric Functions", "diagram": "trigGraph", "formulas": [{"label": "Standard Form", "eq": "y = a sin(bx)   or   y = a cos(bx)"}, {"label": "Amplitude & Range", "eq": "Amplitude = |a|  |  Range = [-|a|, |a|]"}, {"label": "Period", "eq": "T = 2π / |b|   (or 360° / |b|)"}], "ideas": [{"title": "Idea 1: Amplitude, Max, Min & Range", "explain": "The number a in front stretches the wave up and down. Amplitude = |a| (always positive!), Max = |a|, Min = -|a|, and Range = [-|a|, |a|].", "example": {"q": "Find the range and max value of y = -3 cos(2x).", "steps": ["|a| = |-3| = 3.", "Range = [-3, 3], Max = 3, Min = -3."]}, "questions": [{"type": "mcq", "q": "What is the range of y = 4 sin(3x)?", "options": ["[-3, 3]", "[-4, 4]", "[0, 4]", "[-12, 12]"], "correct": 1, "hint": "Range = [-|a|, |a|].", "explain": "[-4, 4]."}, {"type": "mcq", "q": "What is the minimum value of y = -5 sin(x)?", "options": ["-5", "0", "5", "-1"], "correct": 0, "hint": "Range is [-5, 5].", "explain": "-5."}, {"type": "mcq", "q": "What is the amplitude of y = -6 cos(x)?", "options": ["-6", "0", "6", "12"], "correct": 2, "hint": "Amplitude is ALWAYS positive: |a|.", "explain": "6."}, {"type": "mcq", "q": "What is the maximum value of y = 2 sin(x) + 3?", "options": ["2", "3", "5", "6"], "correct": 2, "hint": "Max of 2 sin(x) is 2, then add 3.", "explain": "2 + 3 = 5."}, {"type": "written", "q": "Written: What is the amplitude of y = -7 sin(4x)?", "accept": ["7"], "placeholder": "e.g. 7", "hint": "Take the absolute value of a = -7.", "steps": ["|-7| = 7"], "displayAns": "7"}]}, {"title": "Idea 2: Finding the Period", "explain": "The number b controls how fast the wave repeats. One full cycle lasts T = 2π / |b| radians (or 360° / |b| degrees).", "example": {"q": "Find the period of y = 2 sin(4x).", "steps": ["b = 4.", "Period = 2π / 4 = π/2."]}, "questions": [{"type": "mcq", "q": "What is the period of y = 3 cos(2x)?", "options": ["π/2", "π", "2π", "4π"], "correct": 1, "hint": "Divide 2π by 2.", "explain": "π."}, {"type": "mcq", "q": "If the period of y = sin(bx) is 4π (b > 0), find b.", "options": ["1/2", "1", "2", "4"], "correct": 0, "hint": "Solve 2π / b = 4π.", "explain": "b = 1/2."}, {"type": "mcq", "q": "What is the period of y = sin(x) in degrees?", "options": ["90°", "180°", "270°", "360°"], "correct": 3, "hint": "One full wave of sin(x) = 360°.", "explain": "360°."}, {"type": "written", "q": "Written: Find the period of y = 5 sin(3x) in degrees (number only).", "accept": ["120", "120°"], "placeholder": "e.g. 120", "hint": "T = 360° / |b| = 360° / 3.", "steps": ["360° / 3 = 120°"], "displayAns": "120°"}, {"type": "written", "q": "Written: If y = cos(bx) has a period of 180° (b > 0), find b.", "accept": ["2"], "placeholder": "e.g. 2", "hint": "360° / b = 180°.", "steps": ["b = 360 / 180 = 2"], "displayAns": "2"}]}]}, {"id": "ch12", "unit": "algebra", "num": 12, "title": "Solving Quadratic Equations", "formulas": [{"label": "Standard Form", "eq": "ax² + bx + c = 0   (a ≠ 0)"}, {"label": "Quadratic Formula", "eq": "x = (-b ± √(b² - 4ac)) / (2a)"}, {"label": "Zero Product Rule", "eq": "(x - r₁)(x - r₂) = 0  ⇒  x = r₁ or r₂"}], "ideas": [{"title": "Idea 1: Solving by Factoring", "explain": "Put everything on one side so the right side is 0. Factor into two brackets, then set each bracket equal to 0 to get your two solutions!", "example": {"q": "Solve in ℝ: x² - 5x + 6 = 0", "steps": ["Two numbers: product +6, sum -5 ⇒ -2 and -3.", "(x - 2)(x - 3) = 0 ⇒ x = 2 or x = 3."]}, "questions": [{"type": "mcq", "q": "Find S.S. in ℝ: x² - 7x + 12 = 0", "options": ["{3, 4}", "{-3, -4}", "{2, 6}", "{-2, -6}"], "correct": 0, "hint": "Product +12, sum -7.", "explain": "{3, 4}."}, {"type": "mcq", "q": "Find S.S. in ℝ: x² - 9 = 0", "options": ["{3}", "{-3}", "{3, -3}", "{9, -9}"], "correct": 2, "hint": "Difference of two squares.", "explain": "{3, -3}."}, {"type": "mcq", "q": "Find S.S. in ℝ: x² - 5x = 0", "options": ["{5}", "{0, 5}", "{0, -5}", "{-5}"], "correct": 1, "hint": "Take x as a common factor: x(x - 5) = 0.", "explain": "{0, 5}."}, {"type": "mcq", "q": "The S.S. in ℝ of x² + 4 = 0 is:", "options": ["{2}", "{-2}", "{2, -2}", "∅"], "correct": 3, "hint": "x² cannot equal -4 in ℝ.", "explain": "∅."}, {"type": "written", "q": "Written: Find the positive root of x² - 6x + 8 = 0.", "accept": ["4", "2"], "placeholder": "e.g. 4", "hint": "Factor into (x - 2)(x - 4) = 0.", "steps": ["Roots are 2 and 4 (both positive)."], "displayAns": "2 or 4"}]}, {"title": "Idea 2: Quadratic Formula & Substituting Roots", "explain": "If factoring feels tricky, plug a, b, c directly into the quadratic formula. Also remember: if r is a root, plugging x = r makes the equation equal 0.", "example": {"q": "If x = 2 is a root of x² - kx + 6 = 0, find k.", "steps": ["Plug in x = 2: 4 - 2k + 6 = 0.", "10 = 2k ⇒ k = 5."]}, "questions": [{"type": "mcq", "q": "In 2x² - 5x - 3 = 0, (a, b, c) =", "options": ["(2, 5, 3)", "(2, -5, -3)", "(-2, -5, 3)", "(1, -5, -3)"], "correct": 1, "hint": "Keep each negative sign!", "explain": "(2, -5, -3)."}, {"type": "mcq", "q": "If x = 2 is a root of x² - kx + 6 = 0, find k:", "options": ["3", "4", "5", "6"], "correct": 2, "hint": "4 - 2k + 6 = 0.", "explain": "k = 5."}, {"type": "mcq", "q": "The curve of f(x) = x² - 4 intersects the x-axis at:", "options": ["(2,0) & (-2,0)", "(0,2) & (0,-2)", "(4,0)", "(0,-4)"], "correct": 0, "hint": "Set f(x) = 0.", "explain": "x = ±2."}, {"type": "written", "q": "Written: If x = 3 is a root of x² + bx - 12 = 0, find b.", "accept": ["1"], "placeholder": "e.g. 1", "hint": "Substitute x = 3: 9 + 3b - 12 = 0.", "steps": ["3b = 3 ⇒ b = 1"], "displayAns": "1"}, {"type": "written", "q": "Written: If x = -1 is a root of 2x² - 3x + c = 0, find c.", "accept": ["-5"], "placeholder": "e.g. -5", "hint": "Substitute x = -1 carefully: 2(1) - 3(-1) + c = 0.", "steps": ["2 + 3 + c = 0 ⇒ c = -5"], "displayAns": "-5"}]}]}, {"id": "ch13", "unit": "algebra", "num": 13, "title": "Introduction to Complex Numbers", "formulas": [{"label": "Imaginary Unit", "eq": "i² = -1 ,  √(-a) = i√a  (a > 0)"}, {"label": "Powers of i", "eq": "i⁴ⁿ = 1, i⁴ⁿ⁺¹ = i, i⁴ⁿ⁺² = -1, i⁴ⁿ⁺³ = -i"}, {"label": "Conjugate Product", "eq": "(a + bi)(a - bi) = a² + b²"}], "ideas": [{"title": "Idea 1: Powers of i & Negative Roots", "explain": "Think of i as a 4-step loop: 1, i, -1, -i. Just divide any power by 4 and take the remainder! And to simplify √(-a), turn the minus into i.", "example": {"q": "Simplify √(-36) + i¹⁴", "steps": ["√(-36) = 6i.", "14 ÷ 4 leaves remainder 2 ⇒ i² = -1.", "Answer: -1 + 6i."]}, "questions": [{"type": "mcq", "q": "What is √(-49) in simplest form?", "options": ["-7", "7", "7i", "-7i"], "correct": 2, "hint": "Pull out the minus as i.", "explain": "7i."}, {"type": "mcq", "q": "What is i²³ in simplest form?", "options": ["1", "-1", "i", "-i"], "correct": 3, "hint": "Remainder of 23 ÷ 4 is 3.", "explain": "i³ = -i."}, {"type": "mcq", "q": "What is i⁴⁰?", "options": ["1", "-1", "i", "-i"], "correct": 0, "hint": "40 is divisible by 4.", "explain": "1."}, {"type": "mcq", "q": "What is the conjugate of 3 - 5i?", "options": ["-3 - 5i", "3 + 5i", "-3 + 5i", "5 - 3i"], "correct": 1, "hint": "Flip ONLY the sign of the imaginary part.", "explain": "3 + 5i."}, {"type": "written", "q": "Written: Evaluate i¹⁸ + i²⁰.", "accept": ["0"], "placeholder": "e.g. 0", "hint": "i¹⁸ = i² = -1, i²⁰ = 1.", "steps": ["-1 + 1 = 0"], "displayAns": "0"}]}, {"title": "Idea 2: Operations & Conjugates", "explain": "Add real to real and imaginary to imaginary. Multiplying conjugates (a + bi)(a - bi) cancels the i completely and leaves a² + b²!", "example": {"q": "Multiply: (3 + 4i)(3 - 4i)", "steps": ["a² + b² = 3² + 4² = 9 + 16 = 25."]}, "questions": [{"type": "mcq", "q": "Simplify: (2 + 3i) + (5 - 7i)", "options": ["7 + 10i", "7 - 4i", "3 - 4i", "10 - 21i"], "correct": 1, "hint": "(2+5) + (3-7)i.", "explain": "7 - 4i."}, {"type": "mcq", "q": "Evaluate: (2 + i)(2 - i)", "options": ["3", "4", "5", "4 - i"], "correct": 2, "hint": "2² + 1².", "explain": "5."}, {"type": "mcq", "q": "If x + yi = 4 - 3i, then x + y =", "options": ["1", "7", "-1", "12"], "correct": 0, "hint": "x = 4, y = -3.", "explain": "4 + (-3) = 1."}, {"type": "written", "q": "Written: Evaluate (4 + 3i)(4 - 3i).", "accept": ["25"], "placeholder": "e.g. 25", "hint": "Use a² + b².", "steps": ["16 + 9 = 25"], "displayAns": "25"}, {"type": "written", "q": "Written: If x + yi = (5 + 2i) - (2 - i), find x + y.", "accept": ["6"], "placeholder": "e.g. 6", "hint": "Subtract carefully: (5-2) + (2-(-1))i = 3 + 3i.", "steps": ["x = 3, y = 3 ⇒ x + y = 6"], "displayAns": "6"}]}]}, {"id": "ch14", "unit": "algebra", "num": 14, "title": "Determining the Type of Roots", "diagram": "discriminant", "formulas": [{"label": "Discriminant", "eq": "Δ = b² - 4ac"}, {"label": "2 Real Different", "eq": "Δ > 0"}, {"label": "Equal / Complex", "eq": "Δ = 0 (equal real)  |  Δ < 0 (complex)"}], "ideas": [{"title": "Idea 1: Reading the Discriminant Δ", "explain": "Δ = b² - 4ac is a quick test: positive (+) = 2 different real roots, zero (0) = 1 repeated/equal real root, negative (-) = 2 complex non-real roots.", "example": {"q": "Find the type of roots of x² - 6x + 9 = 0.", "steps": ["Δ = (-6)² - 4(1)(9) = 36 - 36 = 0.", "Two equal real roots."]}, "questions": [{"type": "mcq", "q": "Roots of x² + 4x + 5 = 0 are:", "options": ["2 different real", "2 equal real", "2 complex non-real", "Both zero"], "correct": 2, "hint": "Δ = 16 - 20 = -4.", "explain": "Complex non-real."}, {"type": "mcq", "q": "Roots of 2x² - 3x - 1 = 0 are:", "options": ["2 different real", "2 equal real", "2 complex", "Undefined"], "correct": 0, "hint": "Δ = 9 + 8 = 17 > 0.", "explain": "2 different real."}, {"type": "mcq", "q": "If Δ = 0, the parabola touches the x-axis at:", "options": ["0 points", "1 point", "2 points", "3 points"], "correct": 1, "hint": "Equal real roots = one touch point.", "explain": "1 point."}, {"type": "mcq", "q": "What is Δ for x² - 5x + 6 = 0?", "options": ["1", "5", "25", "-1"], "correct": 0, "hint": "25 - 24.", "explain": "1."}, {"type": "written", "q": "Written: Calculate the discriminant Δ for x² - 7x + 10 = 0.", "accept": ["9"], "placeholder": "e.g. 9", "hint": "Δ = (-7)² - 4(1)(10).", "steps": ["49 - 40 = 9"], "displayAns": "9"}]}, {"title": "Idea 2: Finding Unknown k", "explain": "Equal roots ⇒ set Δ = 0 and solve. Complex non-real ⇒ set Δ < 0. Different real ⇒ set Δ > 0.", "example": {"q": "Roots of x² - 8x + k = 0 are equal. Find k.", "steps": ["64 - 4k = 0 ⇒ k = 16."]}, "questions": [{"type": "mcq", "q": "If roots of x² + kx + 9 = 0 are equal real, k =", "options": ["±3", "±6", "9", "6 only"], "correct": 1, "hint": "k² - 36 = 0.", "explain": "±6."}, {"type": "mcq", "q": "If roots of x² - 2x + c = 0 are complex non-real, then:", "options": ["c > 1", "c < 1", "c = 1", "c = 0"], "correct": 0, "hint": "4 - 4c < 0.", "explain": "c > 1."}, {"type": "mcq", "q": "If roots of x² - 6x + k = 0 are equal, k =", "options": ["6", "9", "12", "36"], "correct": 1, "hint": "36 - 4k = 0.", "explain": "k = 9."}, {"type": "written", "q": "Written: If roots of x² - 10x + k = 0 are equal, find k.", "accept": ["25"], "placeholder": "e.g. 25", "hint": "100 - 4k = 0.", "steps": ["k = 100 / 4 = 25"], "displayAns": "25"}, {"type": "written", "q": "Written: If roots of 2x² - 4x + k = 0 are equal, find k.", "accept": ["2"], "placeholder": "e.g. 2", "hint": "(-4)² - 4(2)(k) = 0.", "steps": ["16 - 8k = 0 ⇒ k = 2"], "displayAns": "2"}]}]}, {"id": "ch15", "unit": "algebra", "num": 15, "title": "Relation Between Roots & Coefficients", "formulas": [{"label": "Sum", "eq": "L + M = -b / a"}, {"label": "Product", "eq": "L · M = c / a"}, {"label": "Identity", "eq": "L² + M² = (L + M)² - 2LM"}], "ideas": [{"title": "Idea 1: Sum & Product Shortcuts", "explain": "Skip solving! L + M = -b/a and L·M = c/a. Special cases: additive inverses (sum = 0 ⇒ b = 0), multiplicative inverses (product = 1 ⇒ c = a).", "example": {"q": "Find sum and product for 2x² - 7x + 3 = 0.", "steps": ["Sum = 7/2, Product = 3/2."]}, "questions": [{"type": "mcq", "q": "Sum of roots of x² - 9x + 14 = 0 is:", "options": ["-9", "9", "14", "-14"], "correct": 1, "hint": "-(-9) / 1.", "explain": "9."}, {"type": "mcq", "q": "If one root of 3x² + 5x + k = 0 is multiplicative inverse of the other, k =", "options": ["3", "-3", "5", "1/3"], "correct": 0, "hint": "c = a.", "explain": "k = 3."}, {"type": "mcq", "q": "If one root of x² + (k - 3)x + 5 = 0 is additive inverse of the other, k =", "options": ["-3", "0", "3", "5"], "correct": 2, "hint": "Sum = 0 ⇒ b = 0.", "explain": "k - 3 = 0 ⇒ k = 3."}, {"type": "mcq", "q": "Product of roots of 2x² - 6x + 10 = 0 is:", "options": ["3", "-3", "5", "10"], "correct": 2, "hint": "c / a = 10 / 2.", "explain": "5."}, {"type": "written", "q": "Written: Find the sum of the roots of 2x² - 10x + 7 = 0.", "accept": ["5"], "placeholder": "e.g. 5", "hint": "Sum = -b / a = -(-10) / 2.", "steps": ["10 / 2 = 5"], "displayAns": "5"}]}, {"title": "Idea 2: Symmetric Expressions", "explain": "Turn any expression like L² + M² or 1/L + 1/M into pieces containing only (L + M) and (L·M), then plug in the numbers!", "example": {"q": "For x² - 5x + 6 = 0, find L² + M².", "steps": ["L + M = 5, LM = 6.", "L² + M² = 5² - 2(6) = 13."]}, "questions": [{"type": "mcq", "q": "For x² - 6x + 4 = 0, find L² + M²:", "options": ["20", "28", "36", "44"], "correct": 1, "hint": "6² - 2(4).", "explain": "28."}, {"type": "mcq", "q": "For x² - 6x + 4 = 0, find (1/L) + (1/M):", "options": ["2/3", "3/2", "6", "4"], "correct": 1, "hint": "(L + M) / LM = 6 / 4.", "explain": "3/2."}, {"type": "mcq", "q": "For x² - 4x + 3 = 0, find L²M + LM²:", "options": ["4", "7", "12", "16"], "correct": 2, "hint": "Factor out LM: LM(L + M).", "explain": "3 × 4 = 12."}, {"type": "written", "q": "Written: If L, M are roots of x² - 7x + 10 = 0, find L² + M².", "accept": ["29"], "placeholder": "e.g. 29", "hint": "L+M = 7, LM = 10 ⇒ 7² - 2(10).", "steps": ["49 - 20 = 29"], "displayAns": "29"}, {"type": "written", "q": "Written: If L, M are roots of x² - 5x + 2 = 0, find (L + 1)(M + 1).", "accept": ["8"], "placeholder": "e.g. 8", "hint": "Expand: LM + (L + M) + 1.", "steps": ["2 + 5 + 1 = 8"], "displayAns": "8"}]}]}, {"id": "ch16", "unit": "algebra", "num": 16, "title": "Forming the Quadratic Equation", "formulas": [{"label": "Template", "eq": "x² - (Sum)x + (Product) = 0"}, {"label": "With L, M", "eq": "x² - (L + M)x + L·M = 0"}], "ideas": [{"title": "Idea 1: From Two Given Roots", "explain": "Just find Sum and Product, then drop them into x² - (Sum)x + (Product) = 0. Don't forget the minus sign in front of Sum!", "example": {"q": "Form equation with roots 3 and -5.", "steps": ["Sum = -2, Product = -15.", "x² + 2x - 15 = 0."]}, "questions": [{"type": "mcq", "q": "Equation with roots 2 and 7:", "options": ["x² + 9x + 14 = 0", "x² - 9x + 14 = 0", "x² - 5x + 14 = 0", "x² - 9x - 14 = 0"], "correct": 1, "hint": "Sum = 9, Product = 14.", "explain": "x² - 9x + 14 = 0."}, {"type": "mcq", "q": "Equation with roots 2i and -2i:", "options": ["x² - 4 = 0", "x² + 4 = 0", "x² - 4i = 0", "x² + 2 = 0"], "correct": 1, "hint": "Sum = 0, Product = 4.", "explain": "x² + 4 = 0."}, {"type": "mcq", "q": "Equation with roots -1 and 5:", "options": ["x² - 4x - 5 = 0", "x² + 4x - 5 = 0", "x² - 6x + 5 = 0", "x² - 4x + 5 = 0"], "correct": 0, "hint": "Sum = 4, Product = -5.", "explain": "x² - 4x - 5 = 0."}, {"type": "written", "q": "Written: What is the coefficient of x in the equation with roots 3 and 8? (include sign if negative)", "accept": ["-11"], "placeholder": "e.g. -11", "hint": "Template is x² - (Sum)x + Product = 0.", "steps": ["Sum = 11 ⇒ coefficient is -11"], "displayAns": "-11"}, {"type": "written", "q": "Written: What is the constant term (c) in the equation with roots -4 and 6?", "accept": ["-24"], "placeholder": "e.g. -24", "hint": "Constant term is the product.", "steps": ["(-4)(6) = -24"], "displayAns": "-24"}]}, {"title": "Idea 2: Forming a New Equation from an Old One", "explain": "Grab L + M and LM from the first equation. Then compute the new Sum and new Product of the new roots and plug them into the template!", "example": {"q": "If L, M are roots of x² - 3x + 1 = 0, form equation with roots 2L, 2M.", "steps": ["New Sum = 2(3) = 6, New Product = 4(1) = 4.", "x² - 6x + 4 = 0."]}, "questions": [{"type": "mcq", "q": "For x² - 4x + 5 = 0, sum of (L+2) and (M+2) is:", "options": ["4", "6", "8", "9"], "correct": 2, "hint": "(L+M) + 4.", "explain": "8."}, {"type": "mcq", "q": "For x² - 3x + 2 = 0, equation with roots (L+1), (M+1) is:", "options": ["x² - 5x + 6 = 0", "x² - 4x + 3 = 0", "x² + 5x + 6 = 0", "x² - 5x + 2 = 0"], "correct": 0, "hint": "New Sum = 5, New Prod = 6.", "explain": "x² - 5x + 6 = 0."}, {"type": "mcq", "q": "If roots are doubled (2L, 2M), the product is multiplied by:", "options": ["2", "3", "4", "8"], "correct": 2, "hint": "(2L)(2M) = 4LM.", "explain": "4."}, {"type": "written", "q": "Written: For x² - 5x + 3 = 0, find the product of the new roots 2L and 2M.", "accept": ["12"], "placeholder": "e.g. 12", "hint": "4 × LM = 4 × 3.", "steps": ["4 × 3 = 12"], "displayAns": "12"}, {"type": "written", "q": "Written: For x² - 4x + 2 = 0, find the sum of the new roots 3L and 3M.", "accept": ["12"], "placeholder": "e.g. 12", "hint": "3 × (L + M) = 3 × 4.", "steps": ["3 × 4 = 12"], "displayAns": "12"}]}]}, {"id": "ch17", "unit": "algebra", "num": 17, "title": "Sign of a Function", "diagram": "signLine", "formulas": [{"label": "Linear f(x)=bx+c", "eq": "Right of root: same(b)  |  Left: opp(b)"}, {"label": "Quadratic (Δ>0)", "eq": "Between roots: opp(a)  |  Outside: same(a)"}, {"label": "Quadratic (Δ≤0)", "eq": "Same sign as a for all x ∈ ℝ"}], "ideas": [{"title": "Idea 1: Sign of Constant & Linear Functions", "explain": "A constant keeps its sign everywhere. For a linear function, find the root: to the right is SAME as the x-coefficient, to the left is OPPOSITE.", "example": {"q": "Where is f(x) = 2x - 6 positive?", "steps": ["Root: x = 3. Coefficient of x is +2.", "Positive on ]3, ∞[."]}, "questions": [{"type": "mcq", "q": "f(x) = x - 4 is negative when:", "options": ["x > 4", "x < 4", "x = 4", "x ∈ ℝ"], "correct": 1, "hint": "Left of root 4.", "explain": "x < 4."}, {"type": "mcq", "q": "f(x) = 6 - 2x is positive when:", "options": ["x > 3", "x < 3", "x > -3", "x < -3"], "correct": 1, "hint": "6 - 2x > 0.", "explain": "x < 3."}, {"type": "mcq", "q": "The constant function f(x) = -5 is:", "options": ["Always positive", "Always negative", "Zero at 5", "Changes sign"], "correct": 1, "hint": "It is always -5.", "explain": "Always negative."}, {"type": "written", "q": "Written: At what value of x is f(x) = 3x - 12 equal to zero?", "accept": ["4"], "placeholder": "e.g. 4", "hint": "Solve 3x - 12 = 0.", "steps": ["3x = 12 ⇒ x = 4"], "displayAns": "4"}, {"type": "written", "q": "Written: At what value of x does f(x) = 10 - 2x change its sign?", "accept": ["5"], "placeholder": "e.g. 5", "hint": "Find the root of 10 - 2x = 0.", "steps": ["2x = 10 ⇒ x = 5"], "displayAns": "5"}]}, {"title": "Idea 2: Sign of a Quadratic Function", "explain": "Two roots L < M: OPPOSITE sign of a between L and M, SAME sign as a outside. No real roots (Δ < 0): SAME sign as a everywhere!", "example": {"q": "Where is f(x) = x² - 5x + 6 negative?", "steps": ["Roots: 2, 3. a = 1 > 0.", "Negative between roots: ]2, 3[."]}, "questions": [{"type": "mcq", "q": "f(x) = x² + 5 is:", "options": ["Always positive", "Always negative", "Zero at 5", "Changes sign twice"], "correct": 0, "hint": "Δ < 0 and a > 0.", "explain": "Always positive."}, {"type": "mcq", "q": "For f(x) = x² - 4, f(x) < 0 when x ∈", "options": ["ℝ - [-2, 2]", "]-2, 2[", "[-2, 2]", "]2, ∞["], "correct": 1, "hint": "Between -2 and 2.", "explain": "]-2, 2[."}, {"type": "mcq", "q": "f(x) = -x² - 1 is:", "options": ["Always positive", "Always negative", "Zero at 1", "Depends on x"], "correct": 1, "hint": "Δ < 0 and a = -1 < 0.", "explain": "Always negative."}, {"type": "written", "q": "Written: Evaluate f(0) for f(x) = x² - 5x + 6 to verify it is positive outside [2, 3].", "accept": ["6"], "placeholder": "e.g. 6", "hint": "Plug x = 0.", "steps": ["0 - 0 + 6 = 6 > 0"], "displayAns": "6"}, {"type": "written", "q": "Written: Evaluate f(3) for f(x) = x² - 5x + 6 to verify that 3 is a root.", "accept": ["0"], "placeholder": "e.g. 0", "hint": "3 is a root of the quadratic.", "steps": ["9 - 15 + 6 = 0"], "displayAns": "0"}]}]}, {"id": "ch18", "unit": "algebra", "num": 18, "title": "Quadratic Inequalities", "formulas": [{"label": "Step 1", "eq": "Solve f(x) = 0 for roots L, M"}, {"label": "Step 2", "eq": "Draw sign line: Same(a) | Opp(a) | Same(a)"}, {"label": "Brackets", "eq": "< or > ⇒ Open ] , [  |  ≤ or ≥ ⇒ Closed [ , ]"}], "ideas": [{"title": "Idea 1: Less-Than (< or ≤) Inequalities", "explain": "Look for the negative region on your sign line. Open brackets ] , [ exclude the roots; closed brackets [ , ] include them.", "example": {"q": "Solve x² - 9 ≤ 0.", "steps": ["Roots: -3 and 3 ⇒ S.S. = [-3, 3]."]}, "questions": [{"type": "mcq", "q": "S.S. of x² - 5x + 6 < 0 in ℝ:", "options": ["]2, 3[", "[2, 3]", "ℝ - [2, 3]", "ℝ - ]2, 3["], "correct": 0, "hint": "Open interval between 2 and 3.", "explain": "]2, 3[."}, {"type": "mcq", "q": "S.S. of x² - 1 ≤ 0 in ℝ:", "options": ["]-1, 1[", "[-1, 1]", "ℝ - ]-1, 1[", "{-1, 1}"], "correct": 1, "hint": "Closed interval including -1 and 1.", "explain": "[-1, 1]."}, {"type": "mcq", "q": "S.S. of x² + 4 < 0 in ℝ:", "options": ["ℝ", "∅", "]-2, 2[", "{0}"], "correct": 1, "hint": "x² + 4 is never negative.", "explain": "∅."}, {"type": "written", "q": "Written: How many INTEGER solutions satisfy x² - 4 ≤ 0?", "accept": ["5"], "placeholder": "e.g. 5", "hint": "Count integers in [-2, 2]: -2, -1, 0, 1, 2.", "steps": ["There are 5 integer solutions."], "displayAns": "5"}, {"type": "written", "q": "Written: How many INTEGER solutions satisfy x² - 4 < 0?", "accept": ["3"], "placeholder": "e.g. 3", "hint": "Strict < excludes -2 and 2.", "steps": ["Only -1, 0, 1 → 3 integers."], "displayAns": "3"}]}, {"title": "Idea 2: Greater-Than (> or ≥) Inequalities", "explain": "For a > 0 and f(x) > 0, take the outside regions: ℝ minus the closed interval [L, M]. For f(x) ≥ 0, subtract the open interval ]L, M[.", "example": {"q": "Solve x² - 4 > 0.", "steps": ["Outside [-2, 2] ⇒ ℝ - [-2, 2]."]}, "questions": [{"type": "mcq", "q": "S.S. of x² - 9 > 0 in ℝ:", "options": ["]-3, 3[", "[-3, 3]", "ℝ - [-3, 3]", "ℝ - ]-3, 3["], "correct": 2, "hint": "Exclude the roots too.", "explain": "ℝ - [-3, 3]."}, {"type": "mcq", "q": "S.S. of x² + 9 > 0 in ℝ:", "options": ["∅", "ℝ", "ℝ - {-3, 3}", "{3}"], "correct": 1, "hint": "Always positive.", "explain": "ℝ."}, {"type": "mcq", "q": "S.S. of x² - 9 ≥ 0 in ℝ:", "options": ["ℝ - [-3, 3]", "ℝ - ]-3, 3[", "[-3, 3]", "]-3, 3["], "correct": 1, "hint": "Include -3 and 3 by removing only the open interval.", "explain": "ℝ - ]-3, 3[."}, {"type": "written", "q": "Written: What is the smallest POSITIVE integer satisfying x² - 9 > 0?", "accept": ["4"], "placeholder": "e.g. 4", "hint": "x must be strictly greater than 3.", "steps": ["Smallest integer > 3 is 4."], "displayAns": "4"}, {"type": "written", "q": "Written: What is the smallest POSITIVE integer satisfying x² - 9 ≥ 0?", "accept": ["3"], "placeholder": "e.g. 3", "hint": "≥ includes 3 itself.", "steps": ["Smallest positive integer ≥ 3 is 3."], "displayAns": "3"}]}]}], "unitExams": {"geometry": {"id": "exam_geometry", "unit": "geometry", "title": "Unit 1 Comprehensive Exam: Geometry", "subtitle": "Covers Chapters 1–5 (Polygons, Triangles, Areas, Circles & Thales)", "questions": [{"type": "mcq", "q": "If polygon ABCD ~ XYZL with AB = 8, XY = 12, the scale factor is:", "options": ["3/2", "2/3", "4/9", "1/2"], "correct": 1, "hint": "AB / XY.", "explain": "8 / 12 = 2/3."}, {"type": "mcq", "q": "Which theorem proves △ABC ~ △DEF when two pairs of angles match?", "options": ["SSS", "SAS", "AA", "Pythagoras"], "correct": 2, "hint": "Angle-Angle.", "explain": "AA."}, {"type": "mcq", "q": "If perimeter ratio of two similar polygons is 2 : 5, the area ratio is:", "options": ["2 : 5", "4 : 10", "4 : 25", "8 : 125"], "correct": 2, "hint": "Square the ratio.", "explain": "4 : 25."}, {"type": "mcq", "q": "Areas of similar triangles are 25 and 49. Side ratio is:", "options": ["5 : 7", "7 : 5", "25 : 49", "5 : 49"], "correct": 0, "hint": "Take square root.", "explain": "5 : 7."}, {"type": "mcq", "q": "In right △ABC (∠A=90°), AD ⊥ BC with BD=4, DC=16. AD =", "options": ["6", "8", "10", "12"], "correct": 1, "hint": "AD² = 4×16.", "explain": "AD = 8."}, {"type": "mcq", "q": "Two chords intersect inside at E: AE=6, EB=4, CE=3. ED =", "options": ["6", "7", "8", "9"], "correct": 2, "hint": "24 = 3·ED.", "explain": "ED = 8."}, {"type": "mcq", "q": "If P_M(A) = -9, point A lies:", "options": ["Outside", "On the circle", "Inside", "At infinity"], "correct": 2, "hint": "Negative power.", "explain": "Inside."}, {"type": "mcq", "q": "In △ABC, DE // BC with AD=3, DB=6, AE=4. EC =", "options": ["6", "8", "9", "12"], "correct": 1, "hint": "3/6 = 4/EC.", "explain": "EC = 8."}, {"type": "written", "q": "Written: If AB = 6, BC = 10, DE = 9 on parallel transversals, find EF.", "accept": ["15"], "placeholder": "e.g. 15", "hint": "6/10 = 9/EF.", "steps": ["EF = 90/6 = 15"], "displayAns": "15"}, {"type": "written", "q": "Written: Tangent AT and secant ABC have AB = 4 and AC = 9. Find AT.", "accept": ["6"], "placeholder": "e.g. 6", "hint": "AT² = AB × AC.", "steps": ["AT² = 36 ⇒ AT = 6"], "displayAns": "6"}, {"type": "written", "q": "Written: Circle radius is 5 cm and AM = 13 cm. Find P_M(A).", "accept": ["144"], "placeholder": "e.g. 144", "hint": "13² - 5².", "steps": ["169 - 25 = 144"], "displayAns": "144"}, {"type": "written", "q": "Written: Similar polygons have area ratio 9 : 16. If smaller perimeter is 12, find larger perimeter.", "accept": ["16"], "placeholder": "e.g. 16", "hint": "Perimeter ratio = √(9/16) = 3/4.", "steps": ["3/4 = 12/P ⇒ P = 16"], "displayAns": "16"}]}, "trig": {"id": "exam_trig", "unit": "trig", "title": "Unit 2 Comprehensive Exam: Trigonometry", "subtitle": "Covers Chapters 6–11 (Angles, Radians, Unit Circle, Related Angles, Equations & Graphs)", "questions": [{"type": "mcq", "q": "Smallest positive equivalent angle to -110° is:", "options": ["70°", "110°", "250°", "290°"], "correct": 2, "hint": "-110° + 360°.", "explain": "250°."}, {"type": "mcq", "q": "Which quadrant does 310° lie in?", "options": ["Q1", "Q2", "Q3", "Q4"], "correct": 3, "hint": "Between 270° and 360°.", "explain": "Q4."}, {"type": "mcq", "q": "Convert 4π/3 radians to degrees:", "options": ["120°", "150°", "210°", "240°"], "correct": 3, "hint": "4 × 180 / 3.", "explain": "240°."}, {"type": "mcq", "q": "If cos θ < 0 and tan θ > 0, θ is in:", "options": ["Q1", "Q2", "Q3", "Q4"], "correct": 2, "hint": "ASTC rule.", "explain": "Q3."}, {"type": "mcq", "q": "Exact value of sin(150°):", "options": ["1/2", "-1/2", "√3/2", "-√3/2"], "correct": 0, "hint": "Q2: +sin 30°.", "explain": "1/2."}, {"type": "mcq", "q": "Simplify cos(270° + θ):", "options": ["sin θ", "-sin θ", "cos θ", "-cos θ"], "correct": 0, "hint": "Q4: cos is +, switches to sin.", "explain": "sin θ."}, {"type": "mcq", "q": "Range of y = 3 sin(2x) is:", "options": ["[-2, 2]", "[-3, 3]", "[0, 3]", "[-6, 6]"], "correct": 1, "hint": "[-|a|, |a|].", "explain": "[-3, 3]."}, {"type": "mcq", "q": "Period of y = cos(4x) is:", "options": ["π/4", "π/2", "π", "2π"], "correct": 1, "hint": "2π / 4.", "explain": "π/2."}, {"type": "written", "q": "Written: Arc length with r = 10 cm and θ = 1.5 rad (number only).", "accept": ["15"], "placeholder": "e.g. 15", "hint": "l = θ × r.", "steps": ["1.5 × 10 = 15 cm"], "displayAns": "15 cm"}, {"type": "written", "q": "Written: If sin(2x) = cos(40°) for acute x, find x (number only).", "accept": ["25", "25°"], "placeholder": "e.g. 25", "hint": "2x + 40° = 90°.", "steps": ["2x = 50° ⇒ x = 25°"], "displayAns": "25°"}, {"type": "written", "q": "Written: What is the amplitude of y = -9 cos(3x)?", "accept": ["9"], "placeholder": "e.g. 9", "hint": "|-9|.", "steps": ["Amplitude = 9"], "displayAns": "9"}, {"type": "written", "q": "Written: Find the angle in [0°, 180°] with tan θ = -1 (number only).", "accept": ["135", "135°"], "placeholder": "e.g. 135", "hint": "180° - 45°.", "steps": ["135°"], "displayAns": "135°"}]}, "algebra": {"id": "exam_algebra", "unit": "algebra", "title": "Unit 3 Comprehensive Exam: Algebra", "subtitle": "Covers Chapters 12–18 (Quadratics, Complex, Discriminant, Roots, Sign & Inequalities)", "questions": [{"type": "mcq", "q": "S.S. in ℝ of x² - 8x + 15 = 0:", "options": ["{3, 5}", "{-3, -5}", "{1, 15}", "∅"], "correct": 0, "hint": "Factor.", "explain": "{3, 5}."}, {"type": "mcq", "q": "Simplify √(-64):", "options": ["-8", "8", "8i", "-8i"], "correct": 2, "hint": "Pull out i.", "explain": "8i."}, {"type": "mcq", "q": "Value of i²⁹:", "options": ["1", "-1", "i", "-i"], "correct": 2, "hint": "29 ÷ 4 rem 1.", "explain": "i."}, {"type": "mcq", "q": "Roots of x² + 2x + 5 = 0 are:", "options": ["2 real diff", "2 real equal", "2 complex", "Zero"], "correct": 2, "hint": "Δ = 4 - 20 = -16.", "explain": "Complex."}, {"type": "mcq", "q": "Sum of roots of 3x² - 12x + 7 = 0:", "options": ["-4", "4", "7/3", "12"], "correct": 1, "hint": "-(-12)/3.", "explain": "4."}, {"type": "mcq", "q": "Equation with roots 1 and -4:", "options": ["x²+3x-4=0", "x²-3x-4=0", "x²+5x+4=0", "x²-3x+4=0"], "correct": 0, "hint": "Sum = -3, Prod = -4.", "explain": "x² + 3x - 4 = 0."}, {"type": "mcq", "q": "f(x) = x² + 10 is:", "options": ["Always +", "Always -", "Zero at 10", "Changes sign"], "correct": 0, "hint": "Δ < 0, a > 0.", "explain": "Always positive."}, {"type": "mcq", "q": "S.S. of x² - 16 < 0:", "options": ["]-4, 4[", "[-4, 4]", "ℝ-[-4,4]", "ℝ-]-4,4["], "correct": 0, "hint": "Between -4 and 4.", "explain": "]-4, 4[."}, {"type": "written", "q": "Written: Multiply (5 + 2i)(5 - 2i).", "accept": ["29"], "placeholder": "e.g. 29", "hint": "a² + b².", "steps": ["25 + 4 = 29"], "displayAns": "29"}, {"type": "written", "q": "Written: If x² - 12x + k = 0 has equal roots, find k.", "accept": ["36"], "placeholder": "e.g. 36", "hint": "144 - 4k = 0.", "steps": ["k = 36"], "displayAns": "36"}, {"type": "written", "q": "Written: If L, M are roots of x² - 8x + 12 = 0, find L² + M².", "accept": ["40"], "placeholder": "e.g. 40", "hint": "8² - 2(12).", "steps": ["64 - 24 = 40"], "displayAns": "40"}, {"type": "written", "q": "Written: How many integer solutions satisfy x² - 1 ≤ 0?", "accept": ["3"], "placeholder": "e.g. 3", "hint": "Count integers in [-1, 1].", "steps": ["-1, 0, 1 → 3"], "displayAns": "3"}]}}, "finalExam": {"id": "exam_final", "unit": "all", "title": "Final Comprehensive Exam (All 3 Units)", "subtitle": "Complete Term 1 assessment covering Geometry, Trigonometry & Algebra", "questions": [{"type": "mcq", "q": "[Geo] Area ratio of two similar polygons is 16 : 25. Side ratio is:", "options": ["4 : 5", "5 : 4", "8 : 12.5", "16 : 25"], "correct": 0, "hint": "√(16/25).", "explain": "4 : 5."}, {"type": "mcq", "q": "[Geo] In right △ABC (∠A=90°), AD ⊥ BC, BD=9, DC=4. Find AD:", "options": ["5", "6", "7", "8"], "correct": 1, "hint": "√(9×4).", "explain": "6."}, {"type": "mcq", "q": "[Geo] Chords cross at E: AE=2, EB=9, CE=3. Find ED:", "options": ["4", "5", "6", "7"], "correct": 2, "hint": "18 = 3·ED.", "explain": "6."}, {"type": "mcq", "q": "[Geo] In △ABC, DE // BC, AD=5, DB=10, AE=4. Find EC:", "options": ["6", "8", "10", "12"], "correct": 1, "hint": "5/10 = 4/EC.", "explain": "8."}, {"type": "written", "q": "[Geo · Written] Tangent AT and secant ABC have AB = 3, BC = 9. Find AT.", "accept": ["6"], "placeholder": "e.g. 6", "hint": "Whole secant AC = 12, AT² = 3×12.", "steps": ["AT² = 36 ⇒ AT = 6"], "displayAns": "6"}, {"type": "written", "q": "[Geo · Written] Circle radius r = 8 cm, AM = 10 cm. Find P_M(A).", "accept": ["36"], "placeholder": "e.g. 36", "hint": "10² - 8².", "steps": ["100 - 64 = 36"], "displayAns": "36"}, {"type": "mcq", "q": "[Trig] Convert 7π/6 to degrees:", "options": ["150°", "210°", "240°", "300°"], "correct": 1, "hint": "7×180/6.", "explain": "210°."}, {"type": "mcq", "q": "[Trig] Sign of tan(140°) is:", "options": ["Positive", "Negative", "Zero", "Undefined"], "correct": 1, "hint": "Q2.", "explain": "Negative."}, {"type": "mcq", "q": "[Trig] Exact value of cos(180° - 60°):", "options": ["1/2", "-1/2", "√3/2", "-√3/2"], "correct": 1, "hint": "-cos 60°.", "explain": "-1/2."}, {"type": "mcq", "q": "[Trig] Period of y = 3 sin(6x) is:", "options": ["π/6", "π/3", "π/2", "π"], "correct": 1, "hint": "2π / 6.", "explain": "π/3."}, {"type": "written", "q": "[Trig · Written] If sin(3x) = cos(30°) for acute x, find x (number only).", "accept": ["20", "20°"], "placeholder": "e.g. 20", "hint": "3x + 30° = 90°.", "steps": ["3x = 60° ⇒ x = 20°"], "displayAns": "20°"}, {"type": "written", "q": "[Trig · Written] Arc length with r = 6 cm, θ = 2.5 rad (number only).", "accept": ["15"], "placeholder": "e.g. 15", "hint": "l = θ × r.", "steps": ["2.5 × 6 = 15 cm"], "displayAns": "15 cm"}, {"type": "mcq", "q": "[Alg] Simplify i³⁴:", "options": ["1", "-1", "i", "-i"], "correct": 1, "hint": "34 ÷ 4 rem 2.", "explain": "-1."}, {"type": "mcq", "q": "[Alg] Roots of x² - 4x + 4 = 0 are:", "options": ["2 real diff", "2 equal real", "2 complex", "None"], "correct": 1, "hint": "Δ = 0.", "explain": "2 equal real."}, {"type": "mcq", "q": "[Alg] Product of roots of 2x² + 5x - 8 = 0:", "options": ["-4", "4", "5/2", "-5/2"], "correct": 0, "hint": "c / a = -8/2.", "explain": "-4."}, {"type": "mcq", "q": "[Alg] S.S. of x² - 25 ≥ 0 in ℝ:", "options": ["ℝ-]-5,5[", "ℝ-[-5,5]", "[-5,5]", "]-5,5["], "correct": 0, "hint": "Include ±5.", "explain": "ℝ - ]-5, 5[."}, {"type": "written", "q": "[Alg · Written] If L, M are roots of x² - 6x + 5 = 0, find L² + M².", "accept": ["26"], "placeholder": "e.g. 26", "hint": "6² - 2(5).", "steps": ["36 - 10 = 26"], "displayAns": "26"}, {"type": "written", "q": "[Alg · Written] Evaluate (3 + 2i)(3 - 2i).", "accept": ["13"], "placeholder": "e.g. 13", "hint": "3² + 2².", "steps": ["9 + 4 = 13"], "displayAns": "13"}]}};
+    const CHAPTERS = DATA.chapters;
+    const UNIT_EXAMS = DATA.unitExams;
+    const FINAL_EXAM = DATA.finalExam;
+
+    const UNIT_ORDER = [
+      { id: 'geometry', num: 1, name: 'Unit 1: Geometry', short: 'Geometry', desc: 'Similarity, areas, circles, power of a point & Thales theorem', badge: 'bg-amber-50 text-amber-700 border border-amber-200', accent: 'bg-amber-500', examBg: 'from-amber-600 to-orange-600' },
+      { id: 'trig', num: 2, name: 'Unit 2: Trigonometry', short: 'Trigonometry', desc: 'Directed angles, radians, unit circle, related angles, equations & graphs', badge: 'bg-emerald-50 text-emerald-700 border border-emerald-200', accent: 'bg-emerald-500', examBg: 'from-emerald-600 to-teal-600' },
+      { id: 'algebra', num: 3, name: 'Unit 3: Algebra', short: 'Algebra', desc: 'Quadratics, complex numbers, discriminant, roots, sign & inequalities', badge: 'bg-blue-50 text-blue-700 border border-blue-200', accent: 'bg-blue-600', examBg: 'from-blue-600 to-indigo-600' }
+    ];
+
+    const DIAGRAMS = {
+      discriminant: `
+        <svg viewBox="0 0 360 106" class="w-full max-w-md mx-auto bg-gray-50 rounded-xl border border-gray-200 p-1.5">
+          <g transform="translate(10,10)">
+            <line x1="6" y1="60" x2="94" y2="60" stroke="#9ca3af" stroke-width="1.4"/>
+            <path d="M 18 12 Q 50 108 82 12" fill="none" stroke="#059669" stroke-width="2.2"/>
+            <circle cx="31" cy="60" r="3" fill="#059669"/><circle cx="69" cy="60" r="3" fill="#059669"/>
+            <text x="50" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">Δ &gt; 0 · 2 Real</text>
+          </g>
+          <g transform="translate(130,10)">
+            <line x1="6" y1="60" x2="94" y2="60" stroke="#9ca3af" stroke-width="1.4"/>
+            <path d="M 18 12 Q 50 108 82 12" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <circle cx="50" cy="60" r="3" fill="#2563eb"/>
+            <text x="50" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">Δ = 0 · 1 Equal</text>
+          </g>
+          <g transform="translate(250,10)">
+            <line x1="6" y1="60" x2="94" y2="60" stroke="#9ca3af" stroke-width="1.4"/>
+            <path d="M 22 6 Q 50 74 78 6" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="50" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b91c1c">Δ &lt; 0 · Complex</text>
+          </g>
+        </svg>`,
+      signLine: `
+        <svg viewBox="0 0 320 70" class="w-full max-w-sm mx-auto bg-gray-50 rounded-xl border border-gray-200 p-1.5">
+          <line x1="20" y1="38" x2="300" y2="38" stroke="#374151" stroke-width="1.8"/>
+          <circle cx="105" cy="38" r="3.5" fill="#2563eb"/><circle cx="215" cy="38" r="3.5" fill="#2563eb"/>
+          <text x="105" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">L</text>
+          <text x="215" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">M</text>
+          <text x="60" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">Same as a</text>
+          <text x="160" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">Opposite to a</text>
+          <text x="260" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">Same as a</text>
+        </svg>`,
+      unitCircle: `
+        <svg viewBox="0 0 240 190" class="w-full max-w-[240px] mx-auto bg-gray-50 rounded-xl border border-gray-200 p-1.5">
+          <line x1="20" y1="95" x2="220" y2="95" stroke="#9ca3af" stroke-width="1.4"/>
+          <line x1="120" y1="10" x2="120" y2="180" stroke="#9ca3af" stroke-width="1.4"/>
+          <circle cx="120" cy="95" r="64" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <text x="155" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Q1: A</text>
+          <text x="155" y="77" text-anchor="middle" font-size="8.5" fill="#047857">All (+)</text>
+          <text x="85" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Q2: S</text>
+          <text x="85" y="77" text-anchor="middle" font-size="8.5" fill="#1d4ed8">sin, csc (+)</text>
+          <text x="85" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">Q3: T</text>
+          <text x="85" y="135" text-anchor="middle" font-size="8.5" fill="#b45309">tan, cot (+)</text>
+          <text x="155" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#e11d48">Q4: C</text>
+          <text x="155" y="135" text-anchor="middle" font-size="8.5" fill="#be123c">cos, sec (+)</text>
+          <text x="195" y="90" font-size="9.5" font-weight="600" fill="#374151">0°</text>
+          <text x="124" y="21" font-size="9.5" font-weight="600" fill="#374151">90°</text>
+          <text x="24" y="90" font-size="9.5" font-weight="600" fill="#374151">180°</text>
+          <text x="124" y="177" font-size="9.5" font-weight="600" fill="#374151">270°</text>
+        </svg>`,
+      trigGraph: `
+        <svg viewBox="0 0 320 110" class="w-full max-w-md mx-auto bg-gray-50 rounded-xl border border-gray-200 p-1.5">
+          <line x1="24" y1="55" x2="300" y2="55" stroke="#9ca3af" stroke-width="1.3"/>
+          <line x1="36" y1="12" x2="36" y2="98" stroke="#9ca3af" stroke-width="1.3"/>
+          <path d="M 36 55 C 66 5, 96 5, 126 55 C 156 105, 186 105, 216 55 C 246 5, 276 5, 296 42" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="20" y="21" font-size="9" font-weight="600" fill="#374151">+a</text>
+          <text x="20" y="95" font-size="9" font-weight="600" fill="#374151">-a</text>
+          <text x="126" y="70" text-anchor="middle" font-size="9" fill="#4b5563">π</text>
+          <text x="216" y="70" text-anchor="middle" font-size="9" fill="#4b5563">2π</text>
+          <text x="235" y="22" font-size="9.5" font-weight="600" fill="#1d4ed8">y = a sin(bx)</text>
+        </svg>`,
+      circleChords: `
+        <svg viewBox="0 0 280 116" class="w-full max-w-sm mx-auto bg-gray-50 rounded-xl border border-gray-200 p-1.5">
+          <g transform="translate(10,4)">
+            <circle cx="55" cy="50" r="42" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <line x1="20" y1="28" x2="90" y2="72" stroke="#111827" stroke-width="1.8"/>
+            <line x1="26" y1="78" x2="84" y2="20" stroke="#111827" stroke-width="1.8"/>
+            <circle cx="56" cy="50" r="2.8" fill="#dc2626"/>
+            <text x="12" y="26" font-size="9.5" font-weight="700">A</text><text x="93" y="77" font-size="9.5" font-weight="700">B</text>
+            <text x="18" y="86" font-size="9.5" font-weight="700">C</text><text x="87" y="19" font-size="9.5" font-weight="700">D</text>
+            <text x="58" y="43" font-size="8.5" fill="#dc2626" font-weight="700">E</text>
+            <text x="55" y="106" text-anchor="middle" font-size="9" fill="#1f2937" font-weight="600">AE·EB = CE·ED</text>
+          </g>
+          <g transform="translate(145,4)">
+            <circle cx="72" cy="52" r="38" fill="none" stroke="#059669" stroke-width="2"/>
+            <circle cx="8" cy="58" r="2.8" fill="#dc2626"/>
+            <line x1="8" y1="58" x2="66" y2="14" stroke="#111827" stroke-width="1.8"/>
+            <line x1="8" y1="58" x2="106" y2="70" stroke="#111827" stroke-width="1.8"/>
+            <text x="2" y="54" font-size="9.5" font-weight="700" fill="#dc2626">A</text><text x="65" y="11" font-size="9.5" font-weight="700">T</text>
+            <text x="30" y="71" font-size="9.5" font-weight="700">B</text><text x="108" y="74" font-size="9.5" font-weight="700">C</text>
+            <text x="62" y="106" text-anchor="middle" font-size="9" fill="#1f2937" font-weight="600">AT² = AB·AC</text>
+          </g>
+        </svg>`,
+      thales: `
+        <svg viewBox="0 0 260 112" class="w-full max-w-xs mx-auto bg-gray-50 rounded-xl border border-gray-200 p-1.5">
+          <line x1="30" y1="22" x2="230" y2="22" stroke="#2563eb" stroke-width="1.6"/>
+          <line x1="30" y1="56" x2="230" y2="56" stroke="#2563eb" stroke-width="1.6"/>
+          <line x1="30" y1="90" x2="230" y2="90" stroke="#2563eb" stroke-width="1.6"/>
+          <line x1="95" y1="10" x2="62" y2="102" stroke="#111827" stroke-width="2"/>
+          <line x1="165" y1="10" x2="205" y2="102" stroke="#111827" stroke-width="2"/>
+          <circle cx="91" cy="22" r="2.8" fill="#111827"/><circle cx="78" cy="56" r="2.8" fill="#111827"/><circle cx="66" cy="90" r="2.8" fill="#111827"/>
+          <circle cx="170" cy="22" r="2.8" fill="#111827"/><circle cx="185" cy="56" r="2.8" fill="#111827"/><circle cx="200" cy="90" r="2.8" fill="#111827"/>
+          <text x="80" y="18" font-size="9" font-weight="700">A</text><text x="66" y="52" font-size="9" font-weight="700">B</text><text x="53" y="86" font-size="9" font-weight="700">C</text>
+          <text x="176" y="18" font-size="9" font-weight="700">D</text><text x="192" y="52" font-size="9" font-weight="700">E</text><text x="206" y="86" font-size="9" font-weight="700">F</text>
+          <text x="130" y="106" text-anchor="middle" font-size="9" font-weight="600" fill="#1d4ed8">AB / BC = DE / EF</text>
+        </svg>`
+    };
+
+    // Helpers
+    function getChapterQuestions(ch) {
+      const list = [];
+      ch.ideas.forEach((idea, ideaIdx) => {
+        idea.questions.forEach((qObj, qi) => {
+          list.push({ ...qObj, qid: `${ch.id}_i${ideaIdx}_q${qi}`, globalIdx: list.length, ideaIdx });
+        });
+      });
+      return list;
+    }
+
+    function getExamQuestions(examObj) {
+      return examObj.questions.map((qObj, i) => ({ ...qObj, qid: `${examObj.id}_q${i}`, globalIdx: i }));
+    }
+
+    function getAllExams() {
+      return [UNIT_EXAMS.geometry, UNIT_EXAMS.trig, UNIT_EXAMS.algebra, FINAL_EXAM];
+    }
+
+    function normalizeAns(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/π/g, 'pi')
+        .replace(/°|deg|cm2|cm²|cm|rad|radians|units|\s+/g, '')
+        .trim();
+    }
+
+    // State
+    const STORAGE_KEY = 'math_bac_g10_v3';
+    let state = {
+      view: 'dashboard', // 'dashboard' | 'chapter' | 'exam' | 'formulas'
+      activeChapterId: 'ch1',
+      activeExamId: 'exam_geometry',
+      formulaUnitFilter: 'all',
+      searchQuery: '',
+      soundOn: true,
+      solved: {},
+      wrongAttempts: {},
+      revealedHints: {},
+      openExamples: {},
+      lastSelectedOption: {},
+      writtenDrafts: {}
+    };
+
+        function safeIcons() {
+      try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {}
+    }
+    let storageMode = 'memory'; // 'local' | 'cookie' | 'url' | 'memory'
+
+    function getCompactSolvedList() {
+      return Object.keys(state.solved).filter(k => state.solved[k]);
+    }
+
+    function applyCompactSolved(arr) {
+      if (!Array.isArray(arr)) return;
+      const next = {};
+      arr.forEach(id => { if (typeof id === 'string') next[id] = true; });
+      state.solved = next;
+    }
+
+    function encodeProgressCode() {
+      const payload = {
+        s: getCompactSolvedList(),
+        c: state.activeChapterId,
+        m: state.soundOn ? 1 : 0
+      };
+      try { return btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); } catch (e) { return ''; }
+    }
+
+    function decodeProgressCode(code) {
+      try {
+        const clean = String(code || '').trim();
+        if (!clean) return null;
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(clean))));
+        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.s)) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function loadState() {
+      // Layer 1: URL hash (#zika=...)
+      try {
+        const hash = window.location && window.location.hash ? window.location.hash : '';
+        if (hash.startsWith('#zika=')) {
+          const decoded = decodeProgressCode(hash.slice(6));
+          if (decoded) {
+            applyCompactSolved(decoded.s);
+            state.activeChapterId = decoded.c || 'ch1';
+            state.soundOn = decoded.m !== 0;
+            storageMode = 'url';
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Layer 2: localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object') {
+            state.solved = p.solved || {};
+            state.soundOn = p.soundOn !== undefined ? p.soundOn : true;
+            state.activeChapterId = p.activeChapterId || 'ch1';
+            storageMode = 'local';
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Layer 3: document.cookie fallback
+      try {
+        const match = (document.cookie || '').match(/(?:^|;\s*)zika_p=([^;]+)/);
+        if (match && match[1]) {
+          const decoded = decodeProgressCode(decodeURIComponent(match[1]));
+          if (decoded) {
+            applyCompactSolved(decoded.s);
+            state.activeChapterId = decoded.c || 'ch1';
+            state.soundOn = decoded.m !== 0;
+            storageMode = 'cookie';
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      let savedSomewhere = false;
+      // Layer 1: localStorage
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          solved: state.solved,
+          soundOn: state.soundOn,
+          activeChapterId: state.activeChapterId
+        }));
+        storageMode = 'local';
+        savedSomewhere = true;
+      } catch (e) {}
+
+      const code = encodeProgressCode();
+      // Layer 2: Cookie (max ~3.8KB safety)
+      if (code && code.length < 3600) {
+        try {
+          document.cookie = `zika_p=${encodeURIComponent(code)}; max-age=31536000; path=/; SameSite=Lax`;
+          if (!savedSomewhere) storageMode = 'cookie';
+          savedSomewhere = true;
+        } catch (e) {}
+      }
+
+      // Layer 3: URL hash
+      if (code) {
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#zika=' + code);
+            if (!savedSomewhere) storageMode = 'url';
+            savedSomewhere = true;
+          }
+        } catch (e) {}
+      }
+
+      if (!savedSomewhere) storageMode = 'memory';
+      updateSaveStatusUI();
+    }
+
+    function updateSaveStatusUI() {
+      const el = document.getElementById('saveStatusBadge');
+      if (!el) return;
+      const count = getCompactSolvedList().length;
+      if (storageMode === 'memory') {
+        el.innerHTML = `<span class="text-amber-600">Preview mode · Use Save Code</span>`;
+      } else {
+        el.innerHTML = `<span class="text-emerald-600">Saved ✓ (${count})</span>`;
+      }
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now); osc.stop(now + 0.31);
+        } else if (type === 'err') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.setValueAtTime(145, now + 0.09);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else {
+          osc.type = 'triangle';
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.09));
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now); osc.stop(now + 0.51);
+        }
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastMsg').textContent = msg;
+      icon.textContent = type === 'ok' ? '✓' : type === 'err' ? '✕' : '🔒';
+      icon.className = `text-sm font-bold leading-none ${type === 'ok' ? 'text-emerald-400' : type === 'err' ? 'text-rose-400' : 'text-amber-300'}`;
+      safeIcons();
+      el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none'), 2200);
+    }
+
+    function calcProgress(qs) {
+      const solvedCount = qs.filter(q => state.solved[q.qid]).length;
+      const pct = qs.length ? Math.round((solvedCount / qs.length) * 100) : 0;
+      const firstUnsolvedIdx = qs.findIndex(q => !state.solved[q.qid]);
+      return { total: qs.length, solvedCount, pct, isComplete: solvedCount === qs.length, firstUnsolvedIdx };
+    }
+
+    function getGlobalStats() {
+      let total = 0, solved = 0, chDone = 0, examsDone = 0;
+      CHAPTERS.forEach(ch => {
+        const p = calcProgress(getChapterQuestions(ch));
+        total += p.total; solved += p.solvedCount;
+        if (p.isComplete) chDone++;
+      });
+      getAllExams().forEach(ex => {
+        const p = calcProgress(getExamQuestions(ex));
+        total += p.total; solved += p.solvedCount;
+        if (p.isComplete) examsDone++;
+      });
+      return { total, solved, chDone, examsDone, pct: total ? Math.round((solved / total) * 100) : 0 };
+    }
+
+    // Shared Question Card Renderer (supports MCQ & Written + Strict Sequential Lock)
+    function renderQuestionCard(qObj, firstUnsolvedIdx) {
+      const isSolved = !!state.solved[qObj.qid];
+      const isLocked = qObj.globalIdx > firstUnsolvedIdx;
+      const showHint = !!state.revealedHints[qObj.qid];
+      const wrongCount = state.wrongAttempts[qObj.qid] || 0;
+      const lastSel = state.lastSelectedOption[qObj.qid];
+      const isWritten = qObj.type === 'written';
+      const draftVal = state.writtenDrafts[qObj.qid] || '';
+
+      return `
+        <div id="qcard_${qObj.qid}" class="rounded-xl border p-4 sm:p-5 transition ${
+          isSolved
+            ? 'bg-emerald-50/30 border-emerald-200'
+            : isLocked
+              ? 'bg-gray-50 border-gray-200 opacity-75'
+              : 'bg-white border-blue-300 ring-1 ring-blue-100'
+        }">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                isSolved ? 'bg-emerald-600 text-white' : isLocked ? 'bg-gray-200 text-gray-600' : 'bg-gray-900 text-white'
+              }">Q${qObj.globalIdx + 1}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase ${
+                isWritten ? 'bg-purple-50 text-purple-700 border border-purple-100' : 'bg-gray-100 text-gray-600'
+              }">${isWritten ? 'Written' : 'MCQ'}</span>
+              ${isSolved ? `<span class="text-xs font-semibold text-emerald-700">Correct ✓</span>` : ''}
+              ${!isSolved && !isLocked ? `<span class="text-xs font-semibold text-blue-600">Current</span>` : ''}
+              ${isLocked ? `<span class="text-xs font-medium text-gray-400 flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Locked</span>` : ''}
+            </div>
+            ${!isLocked && !isSolved ? `
+              <button data-hint="${qObj.qid}" type="button" class="text-[11px] font-semibold text-amber-700 hover:bg-amber-50 px-2 py-1 rounded-md transition flex items-center gap-1">
+                <span aria-hidden="true">💡</span>
+                <span>${showHint ? 'Hide Hint' : 'Hint'}</span>
+              </button>
+            ` : ''}
+          </div>
+
+          ${isLocked ? `
+            <div class="py-3 text-center text-xs text-gray-500 flex items-center justify-center gap-2">
+              <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Solve Q${qObj.globalIdx} correctly to unlock this question.</span>
+            </div>
+          ` : `
+            <div class="math-expr text-sm font-semibold text-gray-900 mb-3">${qObj.q}</div>
+
+            ${showHint && !isSolved ? `
+              <div class="mb-3 rounded-lg bg-amber-50 border border-amber-200/80 px-3 py-2 text-xs text-amber-900">
+                <strong>Hint:</strong> ${qObj.hint}
+              </div>
+            ` : ''}
+
+            ${isWritten ? `
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="input_${qObj.qid}" data-written-input="${qObj.qid}" type="text" ${isSolved ? 'disabled' : ''} value="${isSolved ? qObj.displayAns : draftVal.replace(/"/g, '&quot;')}" placeholder="${qObj.placeholder || 'Type your answer...'}" class="flex-1 px-3.5 py-2.5 rounded-lg border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${isSolved ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-white border-gray-300 text-gray-900'}" />
+                ${!isSolved ? `
+                  <button data-check-written="${qObj.qid}" type="button" class="px-4 py-2.5 rounded-lg bg-gray-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold transition shrink-0">Check Answer</button>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${qObj.options.map((opt, oIdx) => {
+                  const isCorrectOpt = oIdx === qObj.correct;
+                  let cls = 'bg-white border-gray-200 text-gray-800 hover:border-blue-400 hover:bg-blue-50/40';
+                  if (isSolved && isCorrectOpt) cls = 'bg-emerald-600 border-emerald-600 text-white';
+                  else if (isSolved && !isCorrectOpt) cls = 'bg-gray-50 border-gray-200 text-gray-400';
+                  else if (lastSel === oIdx && !isCorrectOpt) cls = 'bg-rose-50 border-rose-300 text-rose-800';
+                  return `
+                    <button type="button" ${isSolved ? 'disabled' : ''} data-answer="${qObj.qid}" data-opt="${oIdx}" class="text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition flex items-center justify-between gap-2 ${cls}">
+                      <span class="math-expr">${opt}</span>
+                      <span class="text-[10px] font-bold shrink-0 ${isSolved && isCorrectOpt ? 'text-white/80' : 'text-gray-400'}">${String.fromCharCode(65 + oIdx)}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            `}
+
+            ${isSolved ? `
+              <div class="mt-3 text-xs text-emerald-900 bg-emerald-50 border border-emerald-200/80 rounded-lg px-3.5 py-2.5 space-y-1">
+                ${isWritten
+                  ? `<div><strong>Model Solution (${qObj.displayAns}):</strong></div>` + qObj.steps.map(s => `<div>• ${s}</div>`).join('')
+                  : `<div><strong>Explanation:</strong> ${qObj.explain}</div>`
+                }
+              </div>
+            ` : wrongCount > 0 ? `
+              <div class="mt-3 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                <strong>Not quite — try again.</strong> ${wrongCount >= 2 ? `Hint: ${qObj.hint}` : 'Double-check your steps or click Hint.'}
+              </div>
+            ` : ''}
+          `}
+        </div>`;
+    }
+
+    // Renderers
+    function renderAll() {
+      if (state.view !== 'chapter') stopPlayer(true);
+      updateNav();
+      renderStats();
+      renderSidebar();
+      ['viewDashboard', 'viewChapter', 'viewExam', 'viewFormulas'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      if (state.view === 'dashboard') {
+        document.getElementById('viewDashboard').classList.remove('hidden');
+        renderDashboard();
+      } else if (state.view === 'chapter') {
+        document.getElementById('viewChapter').classList.remove('hidden');
+        renderChapterView();
+      } else if (state.view === 'exam') {
+        document.getElementById('viewExam').classList.remove('hidden');
+        renderExamView();
+      } else {
+        document.getElementById('viewFormulas').classList.remove('hidden');
+        renderFormulasView();
+      }
+      safeIcons();
+    }
+
+    function updateNav() {
+      const btnCls = active => `px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 ${active ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100'}`;
+      document.getElementById('navDashboardBtn').className = btnCls(state.view === 'dashboard');
+      document.getElementById('navFinalExamBtn').className = btnCls(state.view === 'exam' && state.activeExamId === 'exam_final');
+      document.getElementById('navFormulasBtn').className = btnCls(state.view === 'formulas');
+      document.getElementById('soundToggleBtn').innerHTML = state.soundOn
+        ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`
+        : `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+    }
+
+    function renderStats() {
+      const g = getGlobalStats();
+      document.getElementById('sidebarPct').textContent = `${g.pct}%`;
+      document.getElementById('sidebarProgressBar').style.width = `${g.pct}%`;
+      document.getElementById('sidebarSolvedCount').textContent = `${g.solved} / ${g.total} solved`;
+      document.getElementById('sidebarChaptersCount').textContent = `${g.chDone} / 18 ch`;
+      document.getElementById('statSolved').textContent = `${g.solved} / ${g.total}`;
+      document.getElementById('statChapters').textContent = `${g.chDone} / 18`;
+      document.getElementById('statExams').textContent = `${g.examsDone} / 4`;
+      updateSaveStatusUI();
+
+      const nextCh = CHAPTERS.find(c => !calcProgress(getChapterQuestions(c)).isComplete) || CHAPTERS[0];
+      document.getElementById('continueBtnText').textContent = g.solved === 0
+        ? 'Start Unit 1 · Chapter 1'
+        : g.chDone === 18
+          ? 'Open Final Exam'
+          : `Continue Chapter ${nextCh.num}`;
+    }
+
+    function renderSidebar() {
+      const el = document.getElementById('sidebarList');
+      const q = state.searchQuery.trim().toLowerCase();
+      let html = '';
+
+      UNIT_ORDER.forEach(u => {
+        const chs = CHAPTERS.filter(ch => ch.unit === u.id && (!q || ch.title.toLowerCase().includes(q) || `chapter ${ch.num}`.includes(q) || u.short.toLowerCase().includes(q)));
+        const ex = UNIT_EXAMS[u.id];
+        const showEx = !q || ex.title.toLowerCase().includes(q) || 'exam'.includes(q);
+        if (!chs.length && !showEx) return;
+
+        html += `<div>
+          <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider px-2.5 mb-1">${u.name}</div>
+          <div class="space-y-0.5">`;
+        chs.forEach(ch => {
+          const p = calcProgress(getChapterQuestions(ch));
+          const active = state.view === 'chapter' && state.activeChapterId === ch.id;
+          html += `
+            <button data-open-ch="${ch.id}" type="button" class="w-full text-left px-2.5 py-2 rounded-lg transition flex items-center gap-2 ${active ? 'bg-blue-50 text-blue-900 font-semibold' : 'hover:bg-gray-50 text-gray-700'}">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${p.isComplete ? 'bg-emerald-100 text-emerald-700' : active ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-500'}">${p.isComplete ? '✓' : ch.num}</span>
+              <span class="text-xs truncate flex-1">${ch.title}</span>
+              <span class="text-[10px] shrink-0 ${p.isComplete ? 'text-emerald-600 font-bold' : 'text-gray-400'}">${p.solvedCount}/${p.total}</span>
+            </button>`;
+        });
+        if (showEx) {
+          const ep = calcProgress(getExamQuestions(ex));
+          const activeEx = state.view === 'exam' && state.activeExamId === ex.id;
+          html += `
+            <button data-open-exam="${ex.id}" type="button" class="w-full text-left px-2.5 py-2 mt-1 rounded-lg border transition flex items-center gap-2 ${activeEx ? 'bg-gray-900 text-white border-gray-900' : 'bg-gray-50 border-gray-200 hover:border-gray-300 text-gray-800'}">
+              <svg class="w-3.5 h-3.5 shrink-0 ${ep.isComplete ? 'text-emerald-500' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
+              <span class="text-[11px] font-bold truncate flex-1">Unit ${u.num} Exam</span>
+              <span class="text-[10px] font-bold shrink-0 ${activeEx ? 'text-gray-300' : 'text-gray-500'}">${ep.solvedCount}/${ep.total}</span>
+            </button>`;
+        }
+        html += `</div></div>`;
+      });
+
+      // Final Exam link in sidebar
+      const fp = calcProgress(getExamQuestions(FINAL_EXAM));
+      const fActive = state.view === 'exam' && state.activeExamId === 'exam_final';
+      html += `
+        <div class="pt-2 border-t border-gray-100">
+          <button data-open-exam="exam_final" type="button" class="w-full text-left px-3 py-2.5 rounded-xl border transition flex items-center gap-2.5 ${fActive ? 'bg-blue-600 text-white border-blue-600' : 'bg-gray-900 text-white border-gray-900 hover:bg-blue-600'}">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">Final Exam (All 3 Units)</div>
+              <div class="text-[10px] text-white/75">${fp.solvedCount}/${fp.total} solved</div>
+            </div>
+          </button>
+        </div>`;
+
+      el.innerHTML = html;
+    }
+
+    function renderDashboard() {
+      const container = document.getElementById('dashboardUnitsContainer');
+      let html = UNIT_ORDER.map(u => {
+        const chs = CHAPTERS.filter(c => c.unit === u.id);
+        const ex = UNIT_EXAMS[u.id];
+        const ep = calcProgress(getExamQuestions(ex));
+        return `
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-end justify-between gap-2 border-b border-gray-200 pb-2.5">
+              <div>
+                <h2 class="text-lg font-extrabold text-gray-900">${u.name}</h2>
+                <p class="text-xs text-gray-500 mt-0.5">${u.desc}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${u.badge}">${chs.length} Chapters + Unit Exam</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+              ${chs.map(ch => {
+                const p = calcProgress(getChapterQuestions(ch));
+                return `
+                  <div data-open-ch="${ch.id}" role="button" tabindex="0" class="group cursor-pointer bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${u.badge}">Ch ${ch.num}</span>
+                        <span class="text-[11px] font-semibold ${p.isComplete ? 'text-emerald-600' : p.solvedCount > 0 ? 'text-blue-600' : 'text-gray-400'}">${p.isComplete ? 'Mastered ✓' : p.solvedCount > 0 ? `${p.solvedCount}/${p.total}` : '10 Qs'}</span>
+                      </div>
+                      <h3 class="font-bold text-sm text-gray-900 group-hover:text-blue-600 transition leading-snug">${ch.title}</h3>
+                      <div class="text-[11px] text-gray-400 mt-2">7 MCQ · 3 Written</div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gray-100">
+                      <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-500 ${p.isComplete ? 'bg-emerald-500' : u.accent}" style="width:${p.pct}%"></div>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}
+
+              <!-- Unit Comprehensive Exam Card -->
+              <div data-open-exam="${ex.id}" role="button" tabindex="0" class="cursor-pointer rounded-2xl bg-gradient-to-br ${u.examBg} text-white p-5 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-bold uppercase">Unit ${u.num} Exam</span>
+                    <span class="text-[11px] font-bold text-white/90">${ep.solvedCount}/${ep.total}</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base leading-snug">${u.short} Comprehensive Exam</h3>
+                  <div class="text-[11px] text-white/80 mt-2">8 MCQ · 4 Written · All Unit Ideas</div>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs font-bold">
+                  <span>${ep.isComplete ? 'Completed ✓' : 'Take Exam'}</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Final Exam Banner
+      const fp = calcProgress(getExamQuestions(FINAL_EXAM));
+      html += `
+        <div class="rounded-2xl bg-gray-900 text-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold mb-2">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg>
+              Final Assessment
+            </div>
+            <h2 class="text-xl font-extrabold">Final Comprehensive Exam — All 3 Units</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1">18 mixed questions (12 MCQ + 6 Written) covering Geometry, Trigonometry & Algebra.</p>
+          </div>
+          <button data-open-exam="exam_final" type="button" class="px-5 py-2.5 rounded-xl bg-white text-gray-900 hover:bg-blue-50 font-bold text-xs sm:text-sm transition shrink-0 flex items-center gap-2">
+            <span>${fp.isComplete ? 'Review Final Exam ✓' : `Start Final (${fp.solvedCount}/${fp.total})`}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>`;
+
+      container.innerHTML = html;
+    }
+
+    function renderChapterView() {
+      const ch = CHAPTERS.find(c => c.id === state.activeChapterId) || CHAPTERS[0];
+      const idx = CHAPTERS.findIndex(c => c.id === ch.id);
+      const prevCh = CHAPTERS[idx - 1];
+      const nextCh = CHAPTERS[idx + 1];
+      const unitMeta = UNIT_ORDER.find(u => u.id === ch.unit);
+      const qs = getChapterQuestions(ch);
+      const p = calcProgress(qs);
+      const firstUnsolvedIdx = p.firstUnsolvedIdx === -1 ? qs.length : p.firstUnsolvedIdx;
+      const isLastInUnit = !nextCh || nextCh.unit !== ch.unit;
+      const unitExam = UNIT_EXAMS[ch.unit];
+
+      let html = `
+        <div class="flex items-center justify-between gap-2">
+          <button data-nav="dashboard" type="button" class="text-xs font-semibold text-gray-500 hover:text-gray-900 flex items-center gap-1.5">
+            <span aria-hidden="true">←</span>
+            <span>All Units</span>
+          </button>
+          <button data-reset-target="${ch.id}" data-reset-kind="chapter" type="button" class="text-xs font-semibold text-gray-400 hover:text-rose-600 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset Chapter</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase ${unitMeta.badge}">Unit ${unitMeta.num} · Ch ${ch.num}</span>
+                ${p.isComplete ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Mastered ✓</span>` : ''}
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">${ch.title}</h1>
+            </div>
+            <div class="w-full sm:w-44">
+              <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+                <span class="text-gray-500">Progress</span>
+                <span class="${p.isComplete ? 'text-emerald-600' : 'text-blue-600'}">${p.solvedCount}/${p.total}</span>
+              </div>
+              <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${p.isComplete ? 'bg-emerald-500' : 'bg-blue-600'}" style="width:${p.pct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-gray-100">
+            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Key Rules & Formulas</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${ch.formulas.map(f => `
+                <div class="rounded-xl bg-gray-50 border border-gray-200/80 p-3">
+                  <div class="text-[11px] font-semibold text-gray-500 mb-0.5">${f.label}</div>
+                  <div class="math-expr text-xs sm:text-sm font-semibold text-gray-900">${f.eq}</div>
+                </div>
+              `).join('')}
+            </div>
+            ${ch.diagram && DIAGRAMS[ch.diagram] ? `<div class="mt-4">${DIAGRAMS[ch.diagram]}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      html += `<div id="lessonPlayerBox"></div>`;
+
+      ch.ideas.forEach((idea, ideaIdx) => {
+        const ideaQs = qs.filter(q => q.ideaIdx === ideaIdx);
+        const exKey = `${ch.id}_i${ideaIdx}`;
+        const isExOpen = !!state.openExamples[exKey];
+
+        html += `
+          <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-3 bg-gray-50/60">
+              <h2 class="font-bold text-sm sm:text-base text-gray-900">${idea.title}</h2>
+              <span class="text-[11px] font-semibold text-gray-500 shrink-0">${ideaQs.filter(q => state.solved[q.qid]).length}/${ideaQs.length} solved</span>
+            </div>
+            <div class="p-6 space-y-5">
+              <div>
+                <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Simple Explanation</div>
+                <p class="text-sm text-gray-600 leading-relaxed">${idea.explain}</p>
+              </div>
+              <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/30 p-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+                    <span class="text-emerald-600 font-bold" aria-hidden="true">✓</span>
+                    Worked Example
+                  </span>
+                  <button data-toggle-ex="${exKey}" type="button" class="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                    <span>${isExOpen ? 'Hide steps' : 'Show steps'}</span>
+                    <span class="text-[10px]" aria-hidden="true">${isExOpen ? '▲' : '▼'}</span>
+                  </button>
+                </div>
+                <div class="math-expr text-sm font-semibold text-gray-900 bg-white border border-emerald-100 rounded-lg px-3.5 py-2.5">${idea.example.q}</div>
+                <div class="${isExOpen ? 'mt-3 space-y-1.5' : 'hidden'}">
+                  ${idea.example.steps.map((s, si) => `
+                    <div class="flex items-start gap-2 text-xs text-gray-700">
+                      <span class="w-4 h-4 rounded-full bg-emerald-200/80 text-emerald-900 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${si + 1}</span>
+                      <span class="leading-relaxed">${s}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="space-y-3.5">
+                <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Practice Questions (Sequential Lock)</div>
+                ${ideaQs.map(qObj => renderQuestionCard(qObj, firstUnsolvedIdx)).join('')}
+              </div>
+            </div>
+          </div>`;
+      });
+
+      if (p.isComplete) {
+        html += `
+          <div class="rounded-2xl bg-emerald-600 text-white p-6 text-center">
+            <h3 class="text-lg font-extrabold">Chapter ${ch.num} Mastered 🎉</h3>
+            <p class="text-emerald-100 text-xs sm:text-sm mt-1">All ${p.total} MCQ & Written questions solved correctly.</p>
+            ${isLastInUnit ? `
+              <button data-open-exam="${unitExam.id}" type="button" class="mt-4 px-5 py-2 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm hover:bg-emerald-50 transition inline-flex items-center gap-1.5">
+                <span>Take Unit ${unitMeta.num} Comprehensive Exam</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            ` : nextCh ? `
+              <button data-open-ch="${nextCh.id}" type="button" class="mt-4 px-5 py-2 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm hover:bg-emerald-50 transition inline-flex items-center gap-1.5">
+                <span>Next: Chapter ${nextCh.num}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            ` : ''}
+          </div>`;
+      }
+
+      html += `
+        <div class="flex items-center justify-between gap-3 pt-2">
+          ${prevCh ? `<button data-open-ch="${prevCh.id}" type="button" class="px-4 py-2 rounded-xl bg-white border border-gray-200 hover:border-gray-300 text-gray-700 font-semibold text-xs transition flex items-center gap-1.5"><span aria-hidden="true">←</span> Chapter ${prevCh.num}</button>` : `<div></div>`}
+          ${isLastInUnit
+            ? `<button data-open-exam="${unitExam.id}" type="button" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-blue-600 text-white font-semibold text-xs transition flex items-center gap-1.5">Unit ${unitMeta.num} Exam <span aria-hidden="true">→</span></button>`
+            : nextCh
+              ? `<button data-open-ch="${nextCh.id}" type="button" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-blue-600 text-white font-semibold text-xs transition flex items-center gap-1.5">Chapter ${nextCh.num} <span aria-hidden="true">→</span></button>`
+              : `<div></div>`}
+        </div>`;
+
+      document.getElementById('viewChapter').innerHTML = html;
+      updatePlayerDOM();
+    }
+
+    function renderExamView() {
+      const ex = getAllExams().find(e => e.id === state.activeExamId) || FINAL_EXAM;
+      const qs = getExamQuestions(ex);
+      const p = calcProgress(qs);
+      const firstUnsolvedIdx = p.firstUnsolvedIdx === -1 ? qs.length : p.firstUnsolvedIdx;
+
+      let html = `
+        <div class="flex items-center justify-between gap-2">
+          <button data-nav="dashboard" type="button" class="text-xs font-semibold text-gray-500 hover:text-gray-900 flex items-center gap-1.5">
+            <span aria-hidden="true">←</span>
+            <span>All Units</span>
+          </button>
+          <button data-reset-target="${ex.id}" data-reset-kind="exam" type="button" class="text-xs font-semibold text-gray-400 hover:text-rose-600 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Retake Exam</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-[11px] font-bold uppercase mb-2 inline-block">${ex.id === 'exam_final' ? 'Final Assessment' : 'Unit Exam'}</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">${ex.title}</h1>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">${ex.subtitle}</p>
+            </div>
+            <div class="w-full sm:w-44">
+              <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+                <span class="text-gray-500">Exam Score</span>
+                <span class="${p.isComplete ? 'text-emerald-600' : 'text-blue-600'}">${p.solvedCount}/${p.total} (${p.pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${p.isComplete ? 'bg-emerald-500' : 'bg-blue-600'}" style="width:${p.pct}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${qs.map(qObj => renderQuestionCard(qObj, firstUnsolvedIdx)).join('')}
+        </div>
+      `;
+
+      if (p.isComplete) {
+        const nextBtn = ex.id === 'exam_geometry'
+          ? `<button data-open-ch="ch6" type="button" class="mt-4 px-5 py-2 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm">Start Unit 2: Trigonometry →</button>`
+          : ex.id === 'exam_trig'
+            ? `<button data-open-ch="ch12" type="button" class="mt-4 px-5 py-2 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm">Start Unit 3: Algebra →</button>`
+            : ex.id === 'exam_algebra'
+              ? `<button data-open-exam="exam_final" type="button" class="mt-4 px-5 py-2 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm">Take Final Comprehensive Exam →</button>`
+              : `<button data-nav="dashboard" type="button" class="mt-4 px-5 py-2 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm">Back to Dashboard</button>`;
+        html += `
+          <div class="rounded-2xl bg-emerald-600 text-white p-7 text-center">
+            <div class="text-3xl mb-1">🏆</div>
+            <h3 class="text-xl font-extrabold">${ex.title} Complete!</h3>
+            <p class="text-emerald-100 text-sm mt-1">Perfect score: ${p.total} / ${p.total} solved correctly.</p>
+            ${nextBtn}
+          </div>`;
+      }
+
+      document.getElementById('viewExam').innerHTML = html;
+    }
+
+    function renderFormulasView() {
+      const filtered = CHAPTERS.filter(ch => state.formulaUnitFilter === 'all' || ch.unit === state.formulaUnitFilter);
+      document.getElementById('viewFormulas').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">Formula Sheet</h1>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">All key formulas across Geometry, Trigonometry & Algebra.</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${['all', 'geometry', 'trig', 'algebra'].map(u => `
+              <button data-funit="${u}" class="px-3 py-1.5 rounded-lg text-xs font-semibold capitalize ${state.formulaUnitFilter === u ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-600'}">${u === 'trig' ? 'Trigonometry' : u}</button>
+            `).join('')}
+          </div>
+        </div>
+        ${UNIT_ORDER.filter(u => state.formulaUnitFilter === 'all' || state.formulaUnitFilter === u.id).map(u => `
+          <div class="bg-white rounded-2xl border border-gray-200 p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${u.badge}">${u.name} — Extra Reference Rules</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${EXTRA_FORMULAS[u.id].map(f => `
+                <div class="rounded-lg bg-gray-50 border border-gray-100 px-3 py-2.5">
+                  <div class="text-[10px] font-semibold text-gray-500">${f.label}</div>
+                  <div class="math-expr text-xs font-semibold text-gray-900 mt-0.5">${f.eq}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${filtered.map(ch => {
+            const um = UNIT_ORDER.find(u => u.id === ch.unit);
+            return `
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${um.badge}">Unit ${um.num} · Ch ${ch.num}</span>
+                  <button data-open-ch="${ch.id}" type="button" class="text-[11px] font-semibold text-blue-600 hover:underline">Open →</button>
+                </div>
+                <h3 class="font-bold text-sm text-gray-900 mb-3">${ch.title}</h3>
+                <div class="space-y-2">
+                  ${ch.formulas.map(f => `
+                    <div class="rounded-lg bg-gray-50 border border-gray-100 px-3 py-2">
+                      <div class="text-[10px] font-semibold text-gray-500">${f.label}</div>
+                      <div class="math-expr text-xs sm:text-sm font-semibold text-gray-900 mt-0.5">${f.eq}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+
+    // =========================================================================
+    //  INTERACTIVE ANIMATED LESSON PLAYER (Whiteboard + Voice Narration)
+    // =========================================================================
+    let playerState = {
+      chId: null,
+      slideIdx: 0,
+      playing: false,
+      voiceOn: true,
+      rate: 1.0,
+      timer: null,
+      elapsed: 0,
+      slideDuration: 18 // seconds per scene (paced for comfortable study)
+    };
+
+    function getChapterSlides(ch) {
+      const slides = [];
+      slides.push({
+        badge: 'Intro',
+        title: `Chapter ${ch.num}: ${ch.title}`,
+        body: `Welcome to ${ch.title}. In this guided walkthrough, we will cover the key formulas, break down each core idea step by step, and solve worked examples so you are ready for every MCQ and Written question.`,
+        formula: ch.formulas.map(f => f.eq).join('   |   '),
+        diagram: ch.diagram || null
+      });
+      slides.push({
+        badge: 'Key Formulas',
+        title: 'Rules You Must Remember',
+        body: ch.formulas.map(f => `${f.label}: ${f.eq}`).join(' • '),
+        items: ch.formulas,
+        diagram: null
+      });
+      ch.ideas.forEach((idea, idx) => {
+        slides.push({
+          badge: `Idea ${idx + 1}`,
+          title: idea.title,
+          body: idea.explain,
+          formula: ch.formulas[idx] ? ch.formulas[idx].eq : null,
+          diagram: null
+        });
+        slides.push({
+          badge: `Example ${idx + 1}`,
+          title: `Worked Example — ${idea.title.replace(/^Idea \d+:\s*/, '')}`,
+          body: idea.example.q,
+          steps: idea.example.steps,
+          diagram: null
+        });
+      });
+      slides.push({
+        badge: 'Wrap-Up',
+        title: 'Ready to Practice!',
+        body: `Great job reviewing ${ch.title}. Now scroll down to solve the 10 sequential questions (MCQ and Written). Remember: each question unlocks once you solve the previous one correctly!`,
+        formula: `10 Practice Questions • Hints Available • Instant Feedback`,
+        diagram: null
+      });
+      return slides;
+    }
+
+    function stopPlayerSpeech() {
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!playerState.voiceOn) return;
+      try {
+        if (!window.speechSynthesis) return;
+        stopPlayerSpeech();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = playerState.rate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopPlayer(skipDOM = false) {
+      playerState.playing = false;
+      if (playerState.timer) { clearInterval(playerState.timer); playerState.timer = null; }
+      stopPlayerSpeech();
+      if (!skipDOM && state.view === 'chapter') updatePlayerDOM();
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function updatePlayerDOM() {
+      const stage = document.getElementById('lessonPlayerBox');
+      if (!stage) return;
+      const ch = CHAPTERS.find(c => c.id === state.activeChapterId);
+      if (!ch) return;
+      if (playerState.chId !== ch.id) {
+        playerState.chId = ch.id;
+        playerState.slideIdx = 0;
+        playerState.elapsed = 0;
+        playerState.playing = false;
+        if (playerState.timer) { clearInterval(playerState.timer); playerState.timer = null; }
+      }
+      const slides = getChapterSlides(ch);
+      const totalDuration = slides.length * playerState.slideDuration;
+      const slide = slides[playerState.slideIdx] || slides[0];
+      const overallSec = playerState.slideIdx * playerState.slideDuration + playerState.elapsed;
+      const pct = Math.min(100, (overallSec / totalDuration) * 100);
+
+      stage.innerHTML = `
+        <div class="lesson-player-stage rounded-2xl overflow-hidden shadow-md border border-slate-800">
+          <!-- Stage Header -->
+          <div class="px-5 py-3 bg-slate-950/60 border-b border-white/10 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-blue-500/25 text-blue-300 font-bold uppercase tracking-wide">${slide.badge}</span>
+              <span class="text-slate-300 font-medium">Scene ${playerState.slideIdx + 1} / ${slides.length}</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400">
+              <span aria-hidden="true">🎬</span>
+              <span>Interactive Lesson Walkthrough</span>
+            </div>
+          </div>
+
+          <!-- Animated Whiteboard Slide -->
+          <div class="p-6 sm:p-7 min-h-[210px] flex flex-col justify-center scene-fade">
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2">${slide.title}</h3>
+            <p class="text-sm text-slate-200 leading-relaxed max-w-2xl">${slide.body}</p>
+            ${slide.formula ? `<div class="mt-4 math-expr inline-block px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-blue-200 text-xs sm:text-sm font-semibold">${slide.formula}</div>` : ''}
+            ${slide.items ? `
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${slide.items.map(f => `
+                  <div class="rounded-xl bg-white/10 border border-white/10 p-3">
+                    <div class="text-[10px] uppercase tracking-wide text-blue-300 font-bold">${f.label}</div>
+                    <div class="math-expr text-xs font-semibold text-white mt-0.5">${f.eq}</div>
+                  </div>`).join('')}
+              </div>` : ''}
+            ${slide.steps ? `
+              <div class="mt-4 space-y-1.5">
+                ${slide.steps.map((st, i) => `
+                  <div class="flex items-start gap-2 text-xs text-emerald-100">
+                    <span class="w-4 h-4 rounded-full bg-emerald-500/30 text-emerald-300 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                    <span>${st}</span>
+                  </div>`).join('')}
+              </div>` : ''}
+          </div>
+
+          <!-- Player Controls -->
+          <div class="px-5 py-3.5 bg-slate-950/75 border-t border-white/10 space-y-2.5">
+            <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <button data-player="prev" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="Previous scene">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                </button>
+                <button data-player="toggle" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+                  ${playerState.playing ? '❚❚' : '▶'}
+                  <span>${playerState.playing ? 'Pause' : 'Play Lesson'}</span>
+                </button>
+                <button data-player="next" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="Next scene">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                </button>
+                <span class="text-[11px] text-slate-400 ml-1.5 font-mono">${formatTime(overallSec)} / ${formatTime(totalDuration)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button data-player="voice" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 ${playerState.voiceOn ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-400'}">
+                  <span aria-hidden="true">${playerState.voiceOn ? '🎙' : '🔇'}</span>
+                  <span>${playerState.voiceOn ? 'Voice On' : 'Muted'}</span>
+                </button>
+                <button data-player="speed" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">
+                  ${playerState.rate}x
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      safeIcons();
+    }
+
+    function playCurrentSlide() {
+      const ch = CHAPTERS.find(c => c.id === state.activeChapterId);
+      if (!ch) return;
+      const slides = getChapterSlides(ch);
+      const slide = slides[playerState.slideIdx];
+      if (!slide) return;
+      const narration = `${slide.title}. ${slide.body}` + (slide.steps ? ' ' + slide.steps.join('. ') : '');
+      speakText(narration);
+      if (playerState.timer) clearInterval(playerState.timer);
+      playerState.playing = true;
+      updatePlayerDOM();
+      playerState.timer = setInterval(() => {
+        playerState.elapsed += 1;
+        if (playerState.elapsed >= playerState.slideDuration) {
+          if (playerState.slideIdx < slides.length - 1) {
+            playerState.slideIdx += 1;
+            playerState.elapsed = 0;
+            playCurrentSlide();
+            return;
+          } else {
+            stopPlayer();
+            return;
+          }
+        }
+        updatePlayerDOM();
+      }, 1000);
+    }
+
+    // Extra reference formulas (Angle Bisector + Special Trig Angles)
+    const EXTRA_FORMULAS = {
+      geometry: [
+        { label: 'Internal Angle Bisector Theorem', eq: 'If AD bisects ∠A in △ABC:  AB / AC = BD / DC' },
+        { label: 'Bisector Length', eq: 'AD = √(AB·AC - BD·DC)' },
+        { label: 'External Angle Bisector', eq: 'AB / AC = BD / DC  (D on BC extended)' }
+      ],
+      trig: [
+        { label: 'Special Angle 30° (π/6)', eq: 'sin = 1/2  |  cos = √3/2  |  tan = 1/√3' },
+        { label: 'Special Angle 45° (π/4)', eq: 'sin = 1/√2  |  cos = 1/√2  |  tan = 1' },
+        { label: 'Special Angle 60° (π/3)', eq: 'sin = √3/2  |  cos = 1/2  |  tan = √3' }
+      ],
+      algebra: [
+        { label: 'Sum & Difference of Cubes', eq: 'a³ ± b³ = (a ± b)(a² ∓ ab + b²)' },
+        { label: 'Difference of Squares', eq: 'a² - b² = (a - b)(a + b)' },
+        { label: 'Perfect Square Trinomial', eq: '(a ± b)² = a² ± 2ab + b²' }
+      ]
+    };
+
+    // Active question lookup for grading
+    function getActiveQuestionList() {
+      if (state.view === 'chapter') {
+        const ch = CHAPTERS.find(c => c.id === state.activeChapterId);
+        return ch ? getChapterQuestions(ch) : [];
+      }
+      if (state.view === 'exam') {
+        const ex = getAllExams().find(e => e.id === state.activeExamId);
+        return ex ? getExamQuestions(ex) : [];
+      }
+      return [];
+    }
+
+    function markSolvedAndAdvance(qid, qs) {
+      const qObj = qs.find(q => q.qid === qid);
+      state.solved[qid] = true;
+      saveState();
+      const after = calcProgress(qs);
+      if (after.isComplete) {
+        playTone('fanfare');
+        showToast('Completed! Perfect score 🎉', 'ok');
+      } else {
+        playTone('ok');
+        showToast('Correct! Next question unlocked.', 'ok');
+      }
+      renderAll();
+      if (!after.isComplete && qObj && qs[qObj.globalIdx + 1]) {
+        const nextCard = document.getElementById(`qcard_${qs[qObj.globalIdx + 1].qid}`);
+        if (nextCard) {
+          nextCard.classList.add('animate-unlock');
+          setTimeout(() => nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220);
+        }
+      }
+    }
+
+    function handleMcq(qid, optIdx) {
+      const qs = getActiveQuestionList();
+      const qObj = qs.find(q => q.qid === qid);
+      if (!qObj) return;
+      const p = calcProgress(qs);
+      if (qObj.globalIdx > p.firstUnsolvedIdx && p.firstUnsolvedIdx !== -1) return;
+
+      state.lastSelectedOption[qid] = optIdx;
+      if (optIdx === qObj.correct) {
+        markSolvedAndAdvance(qid, qs);
+      } else {
+        state.wrongAttempts[qid] = (state.wrongAttempts[qid] || 0) + 1;
+        playTone('err');
+        showToast('Incorrect — try again!', 'err');
+        renderAll();
+        const card = document.getElementById(`qcard_${qid}`);
+        if (card) card.classList.add('animate-shake');
+      }
+    }
+
+    function handleWritten(qid) {
+      const qs = getActiveQuestionList();
+      const qObj = qs.find(q => q.qid === qid);
+      if (!qObj) return;
+      const p = calcProgress(qs);
+      if (qObj.globalIdx > p.firstUnsolvedIdx && p.firstUnsolvedIdx !== -1) return;
+
+      const inp = document.getElementById(`input_${qid}`);
+      const raw = inp ? inp.value : (state.writtenDrafts[qid] || '');
+      state.writtenDrafts[qid] = raw;
+      const norm = normalizeAns(raw);
+      if (!norm) {
+        showToast('Please type your answer first.', 'lock');
+        return;
+      }
+      const isOk = qObj.accept.some(a => normalizeAns(a) === norm);
+      if (isOk) {
+        delete state.writtenDrafts[qid];
+        markSolvedAndAdvance(qid, qs);
+      } else {
+        state.wrongAttempts[qid] = (state.wrongAttempts[qid] || 0) + 1;
+        playTone('err');
+        showToast('Not quite — check your calculation!', 'err');
+        renderAll();
+        const card = document.getElementById(`qcard_${qid}`);
+        if (card) card.classList.add('animate-shake');
+      }
+    }
+
+    // Navigation & Events
+    let resetSpec = { kind: 'all', id: null };
+    function openSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => openSidebar(true));
+    document.getElementById('closeSidebarBtn').addEventListener('click', () => openSidebar(false));
+    document.getElementById('sidebarBackdrop').addEventListener('click', () => openSidebar(false));
+    document.getElementById('homeLogoBtn').addEventListener('click', () => { state.view = 'dashboard'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('navDashboardBtn').addEventListener('click', () => { state.view = 'dashboard'; renderAll(); });
+    document.getElementById('navFormulasBtn').addEventListener('click', () => { state.view = 'formulas'; renderAll(); });
+    document.getElementById('navFinalExamBtn').addEventListener('click', () => { state.activeExamId = 'exam_final'; state.view = 'exam'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('heroFinalBtn').addEventListener('click', () => { state.activeExamId = 'exam_final'; state.view = 'exam'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      const nextCh = CHAPTERS.find(c => !calcProgress(getChapterQuestions(c)).isComplete);
+      if (nextCh) { state.activeChapterId = nextCh.id; state.view = 'chapter'; }
+      else { state.activeExamId = 'exam_final'; state.view = 'exam'; }
+      saveState(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn; saveState(); updateNav(); safeIcons();
+      showToast(state.soundOn ? 'Sound on' : 'Sound muted', 'ok');
+    });
+
+    document.getElementById('sidebarSearch').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value; renderSidebar(); safeIcons();
+    });
+
+    document.getElementById('openResetModalBtn').addEventListener('click', () => {
+      resetSpec = { kind: 'all', id: null };
+      document.getElementById('resetModalText').textContent = 'This will clear all saved progress across all 18 chapters and 4 exams.';
+      document.getElementById('resetModal').classList.remove('hidden');
+      document.getElementById('resetModal').classList.add('flex');
+    });
+
+
+    // Backup / Restore Modal Events
+    document.getElementById('openBackupModalBtn').addEventListener('click', () => {
+      document.getElementById('backupCodeText').value = encodeProgressCode();
+      document.getElementById('restoreCodeInput').value = '';
+      document.getElementById('backupModal').classList.remove('hidden');
+      document.getElementById('backupModal').classList.add('flex');
+    });
+    document.getElementById('closeBackupModalBtn').addEventListener('click', () => {
+      document.getElementById('backupModal').classList.add('hidden');
+      document.getElementById('backupModal').classList.remove('flex');
+    });
+    document.getElementById('copyBackupCodeBtn').addEventListener('click', () => {
+      const box = document.getElementById('backupCodeText');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(box.value).catch(() => { box.select(); document.execCommand('copy'); });
+        } else {
+          box.select(); document.execCommand('copy');
+        }
+      } catch (e) {}
+      showToast('Save code copied!', 'ok');
+    });
+    document.getElementById('applyRestoreCodeBtn').addEventListener('click', () => {
+      const raw = document.getElementById('restoreCodeInput').value;
+      const decoded = decodeProgressCode(raw);
+      if (!decoded) {
+        showToast('Invalid save code', 'err');
+        return;
+      }
+      applyCompactSolved(decoded.s);
+      if (decoded.c) state.activeChapterId = decoded.c;
+      state.soundOn = decoded.m !== 0;
+      saveState();
+      document.getElementById('backupModal').classList.add('hidden');
+      document.getElementById('backupModal').classList.remove('flex');
+      renderAll();
+      showToast(`Restored ${decoded.s.length} solved questions!`, 'ok');
+    });
+
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('hidden');
+      document.getElementById('resetModal').classList.remove('flex');
+    });
+
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      const clearQs = qs => qs.forEach(q => {
+        delete state.solved[q.qid];
+        delete state.wrongAttempts[q.qid];
+        delete state.lastSelectedOption[q.qid];
+        delete state.revealedHints[q.qid];
+        delete state.writtenDrafts[q.qid];
+      });
+      if (resetSpec.kind === 'chapter') {
+        const ch = CHAPTERS.find(c => c.id === resetSpec.id);
+        if (ch) clearQs(getChapterQuestions(ch));
+        showToast('Chapter reset', 'ok');
+      } else if (resetSpec.kind === 'exam') {
+        const ex = getAllExams().find(e => e.id === resetSpec.id);
+        if (ex) clearQs(getExamQuestions(ex));
+        showToast('Exam reset', 'ok');
+      } else {
+        state.solved = {}; state.wrongAttempts = {}; state.lastSelectedOption = {}; state.revealedHints = {}; state.writtenDrafts = {};
+        showToast('All progress cleared', 'ok');
+      }
+      saveState();
+      document.getElementById('resetModal').classList.add('hidden');
+      document.getElementById('resetModal').classList.remove('flex');
+      renderAll();
+    });
+
+    document.body.addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-written-input]');
+      if (inp) state.writtenDrafts[inp.dataset.writtenInput] = inp.value;
+    });
+
+    document.body.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.matches('[data-written-input]')) {
+        handleWritten(e.target.dataset.writtenInput);
+      }
+    });
+
+    document.body.addEventListener('click', (e) => {
+      const chEl = e.target.closest('[data-open-ch]');
+      if (chEl) { state.activeChapterId = chEl.dataset.openCh; state.view = 'chapter'; saveState(); openSidebar(false); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      const exEl = e.target.closest('[data-open-exam]');
+      if (exEl) { state.activeExamId = exEl.dataset.openExam; state.view = 'exam'; openSidebar(false); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      const navEl = e.target.closest('[data-nav]');
+      if (navEl) { state.view = navEl.dataset.nav; renderAll(); return; }
+      const tEx = e.target.closest('[data-toggle-ex]');
+      if (tEx) { const k = tEx.dataset.toggleEx; state.openExamples[k] = !state.openExamples[k]; renderChapterView(); safeIcons(); return; }
+      const hEl = e.target.closest('[data-hint]');
+      if (hEl) { const id = hEl.dataset.hint; state.revealedHints[id] = !state.revealedHints[id]; renderAll(); return; }
+      const aEl = e.target.closest('[data-answer]');
+      if (aEl && !aEl.disabled) { handleMcq(aEl.dataset.answer, parseInt(aEl.dataset.opt, 10)); return; }
+      const wEl = e.target.closest('[data-check-written]');
+      if (wEl) { handleWritten(wEl.dataset.checkWritten); return; }
+      const rEl = e.target.closest('[data-reset-target]');
+      if (rEl) {
+        resetSpec = { kind: rEl.dataset.resetKind, id: rEl.dataset.resetTarget };
+        document.getElementById('resetModalText').textContent = `Clear your solved answers for this ${resetSpec.kind}?`;
+        document.getElementById('resetModal').classList.remove('hidden');
+        document.getElementById('resetModal').classList.add('flex');
+        return;
+      }
+      const pl = e.target.closest('[data-player]');
+      if (pl) {
+        const act = pl.dataset.player;
+        const ch = CHAPTERS.find(c => c.id === state.activeChapterId);
+        const slides = ch ? getChapterSlides(ch) : [];
+        if (act === 'toggle') {
+          if (playerState.playing) stopPlayer();
+          else playCurrentSlide();
+        } else if (act === 'next' && playerState.slideIdx < slides.length - 1) {
+          playerState.slideIdx++; playerState.elapsed = 0;
+          if (playerState.playing) playCurrentSlide(); else updatePlayerDOM();
+        } else if (act === 'prev' && playerState.slideIdx > 0) {
+          playerState.slideIdx--; playerState.elapsed = 0;
+          if (playerState.playing) playCurrentSlide(); else updatePlayerDOM();
+        } else if (act === 'voice') {
+          playerState.voiceOn = !playerState.voiceOn;
+          if (!playerState.voiceOn) stopPlayerSpeech();
+          updatePlayerDOM();
+        } else if (act === 'speed') {
+          const rates = [1.0, 1.25, 1.5, 0.85];
+          playerState.rate = rates[(rates.indexOf(playerState.rate) + 1) % rates.length];
+          updatePlayerDOM();
+        }
+        return;
+      }
+      const fu = e.target.closest('[data-funit]');
+      if (fu) { state.formulaUnitFilter = fu.dataset.funit; renderFormulasView(); safeIcons(); }
+    });
+
+    function initApp() {
+      loadState();
+      renderAll();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
